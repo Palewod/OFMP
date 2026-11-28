@@ -3,8 +3,10 @@ import { propertyFields } from '../model/properties.js';
 
 const categoryOsm = new Map(BASE_CATEGORIES.map((c) => [c.id, c.osm]));
 // Categories whose OSM meaning is implied by the layer name; the catalog
-// leaves them untagged so the style editor owns their appearance.
-const LAYER_SEMANTICS = {
+// leaves them untagged so the style editor owns their appearance.  The
+// importer reuses this table, so a downloaded `landuse=residential` lands back
+// on the `residential` layer instead of the generic area layer.
+export const LAYER_SEMANTICS = {
   residential: { landuse: 'residential' },
   industrial: { landuse: 'industrial' },
   park: { leisure: 'park' },
