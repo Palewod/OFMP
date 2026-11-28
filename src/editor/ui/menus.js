@@ -104,6 +104,7 @@ export function setupShell(run, enabled = () => true, shortcuts = () => null, { 
         null,
         ['导入…', 'import'],
         ['导出地图…', 'export'],
+        ['导出 OSM…', 'exportOsm'],
         ['导出地形…', 'exportTerrain'],
         null,
         ['载入示例地图', 'demo'],

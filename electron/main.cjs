@@ -187,7 +187,12 @@ ipcMain.handle('snapshot-read', (_, { id, snapshot }) => versions.readSnapshot(i
 ipcMain.handle('snapshot-delete', (_, { id, snapshot }) => versions.deleteSnapshot(id, snapshot));
 ipcMain.handle('save', async (_, { name, data }) => {
   if (typeof name !== 'string' || typeof data !== 'string') throw Error('Invalid file');
-  const result = await dialog.showSaveDialog(win, { defaultPath: path.basename(name) });
+  const filters = path.extname(name).toLowerCase() === '.osm'
+    ? [{ name: 'OpenStreetMap XML', extensions: ['osm'] }] : undefined;
+  const result = await dialog.showSaveDialog(win, {
+    defaultPath: path.basename(name),
+    ...(filters ? { filters } : {}),
+  });
   if (result.canceled) return false;
   if (name.endsWith('.ofmp')) {
     const savedName = await storage.saveProject(data, result.filePath);

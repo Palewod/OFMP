@@ -124,6 +124,7 @@ import { holePreview, applyAreaResult } from './editor/geometry/area-operations.
 import { operationHint, shortcutLabel } from './editor/ui/operation-hints.js';
 import { INTERFACE_COMPONENTS, applyInterfaceSettings } from './editor/state/interface-components.js';
 import { exportFileBase, projectFileName, exportDimensions, createRasterPDF, createTIFF, dataURLBytes, bytesDataURL } from './editor/render/map-export.js';
+import { projectToOsmXml, geoBounds } from './editor/export/osm.js';
 import {renderExportMap}from './editor/render/export-map.js';
 import {mapExportDialog}from './editor/ui/map-export-dialog.js';
 import { HistoryCodec } from './editor/state/history-codec.js';
@@ -5842,6 +5843,20 @@ async function saveFile(name, data, type = 'application/json') {
   return true;
 }
 const filename = () => project.name.replace(/[<>:"/\\|?*]/g, '_');
+async function exportOsmFile() {
+  if (!geoBounds(project)) return notify('当前项目没有地理范围（经 / 纬度），无法导出 OSM');
+  try {
+    const { xml, stats } = projectToOsmXml(project);
+    const ok = await saveFile(filename() + '.osm', xml, 'application/xml');
+    if (ok)
+      notify(
+        `OSM 已导出：${stats.features} 个地物 · ${stats.nodes} 个节点 · ${stats.ways} 条路径` +
+          (stats.relations ? ` · ${stats.relations} 个关系` : ''),
+      );
+  } catch (error) {
+    notify('OSM 导出失败：' + error.message);
+  }
+}
 let openedProjectFile = null;
 async function saveProjectFile(saveAs = false) {
   document.activeElement?.blur();
@@ -6784,6 +6799,7 @@ function selectWithinRegion(box, region, anchor, wholeCanvas = false) {
 }
 function commandEnabled(action) {
   if (action === 'exportTerrain') return !!project.extensions.terrainSources?.length;
+  if (action === 'exportOsm') return !!geoBounds(project);
   if (isPlanet(project) && !planetUI?.isEditing?.()) {
     if (planetOverviewUnavailable.has(action)) return false;
     if (action === 'deleteFeature') return !!referenceSelection;
@@ -6826,6 +6842,7 @@ function runCommand(action) {
   if (mobile && action === 'import') return openAndroidImport();
   if (mobile && ['shortcuts', 'interface:showShortcutHints'].includes(action)) return;
   if (action === 'exportTerrain') return terrainExport(project, saveFile);
+  if (action === 'exportOsm') return exportOsmFile();
   if (isPlanet(project) && !planetUI?.isEditing?.() && planetOverviewUnavailable.has(action) &&
       !(mobile && ['paste', 'pasteInPlace'].includes(action) && nodeClipboard?.format === 'ofmp-image-clipboard')) return;
   if (action === 'deleteFeature' && isPlanet(project) && referenceSelection)
