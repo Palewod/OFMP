@@ -1,0 +1,679 @@
+OFMP style presets
+
+OSM Carto and the open icon libraries below supply the reusable cartography and symbols.
+Gray and Apple Maps-inspired presets are independently authored visual approximations, not official Google or Apple style exports.
+
+===== OSM-Carto-LICENSE.txt =====
+OpenStreetMap Carto: A global map style for OpenStreetMap maps.
+
+Created by Andy Allan <andy@gravitystorm.co.uk> and contributors.
+Based on original cartography by Steve Chilton and others.
+
+This software and associated documentation files (the "Software") is
+released under the CC0 Public Domain Dedication, version 1.0, as
+published by Creative Commons. To the extent possible under law, the
+author(s) have dedicated all copyright and related and neighboring
+rights to the Software to the public domain worldwide. For avoidance
+of doubt, this includes the cartographic design. The Software is
+distributed WITHOUT ANY WARRANTY.
+
+If you did not receive a copy of the CC0 Public Domain Dedication
+along with the Software, see
+<http://creativecommons.org/publicdomain/zero/1.0/>
+
+
+===== Temaki-LICENSE.md =====
+[![CC0-1.0](http://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](http://creativecommons.org/publicdomain/zero/1.0/)
+
+### CC0 1.0 Universal
+
+#### Statement of Purpose
+
+The laws of most jurisdictions throughout the world automatically confer
+exclusive Copyright and Related Rights (defined below) upon the creator and
+subsequent owner(s) (each and all, an "owner") of an original work of
+authorship and/or a database (each, a "Work").
+
+Certain owners wish to permanently relinquish those rights to a Work for the
+purpose of contributing to a commons of creative, cultural and scientific
+works ("Commons") that the public can reliably and without fear of later
+claims of infringement build upon, modify, incorporate in other works, reuse
+and redistribute as freely as possible in any form whatsoever and for any
+purposes, including without limitation commercial purposes. These owners may
+contribute to the Commons to promote the ideal of a free culture and the
+further production of creative, cultural and scientific works, or to gain
+reputation or greater distribution for their Work in part through the use and
+efforts of others.
+
+For these and/or other purposes and motivations, and without any expectation
+of additional consideration or compensation, the person associating CC0 with a
+Work (the "Affirmer"), to the extent that he or she is an owner of Copyright
+and Related Rights in the Work, voluntarily elects to apply CC0 to the Work
+and publicly distribute the Work under its terms, with knowledge of his or her
+Copyright and Related Rights in the Work and the meaning and intended legal
+effect of CC0 on those rights.
+
+**1. Copyright and Related Rights.** A Work made available under CC0 may be
+protected by copyright and related or neighboring rights ("Copyright and
+Related Rights"). Copyright and Related Rights include, but are not limited
+to, the following:
+
+  i. the right to reproduce, adapt, distribute, perform, display, communicate,
+  and translate a Work;
+
+  ii. moral rights retained by the original author(s) and/or performer(s);
+
+  iii. publicity and privacy rights pertaining to a person's image or likeness
+  depicted in a Work;
+
+  iv. rights protecting against unfair competition in regards to a Work,
+  subject to the limitations in paragraph 4(a), below;
+
+  v. rights protecting the extraction, dissemination, use and reuse of data in
+  a Work;
+
+  vi. database rights (such as those arising under Directive 96/9/EC of the
+  European Parliament and of the Council of 11 March 1996 on the legal
+  protection of databases, and under any national implementation thereof,
+  including any amended or successor version of such directive); and
+
+  vii. other similar, equivalent or corresponding rights throughout the world
+  based on applicable law or treaty, and any national implementations thereof.
+
+**2. Waiver.** To the greatest extent permitted by, but not in contravention of,
+applicable law, Affirmer hereby overtly, fully, permanently, irrevocably and
+unconditionally waives, abandons, and surrenders all of Affirmer's Copyright
+and Related Rights and associated claims and causes of action, whether now
+known or unknown (including existing as well as future claims and causes of
+action), in the Work (i) in all territories worldwide, (ii) for the maximum
+duration provided by applicable law or treaty (including future time
+extensions), (iii) in any current or future medium and for any number of
+copies, and (iv) for any purpose whatsoever, including without limitation
+commercial, advertising or promotional purposes (the "Waiver"). Affirmer makes
+the Waiver for the benefit of each member of the public at large and to the
+detriment of Affirmer's heirs and successors, fully intending that such Waiver
+shall not be subject to revocation, rescission, cancellation, termination, or
+any other legal or equitable action to disrupt the quiet enjoyment of the Work
+by the public as contemplated by Affirmer's express Statement of Purpose.
+
+**3. Public License Fallback.** Should any part of the Waiver for any reason be
+judged legally invalid or ineffective under applicable law, then the Waiver
+shall be preserved to the maximum extent permitted taking into account
+Affirmer's express Statement of Purpose. In addition, to the extent the Waiver
+is so judged Affirmer hereby grants to each affected person a royalty-free,
+non transferable, non sublicensable, non exclusive, irrevocable and
+unconditional license to exercise Affirmer's Copyright and Related Rights in
+the Work (i) in all territories worldwide, (ii) for the maximum duration
+provided by applicable law or treaty (including future time extensions), (iii)
+in any current or future medium and for any number of copies, and (iv) for any
+purpose whatsoever, including without limitation commercial, advertising or
+promotional purposes (the "License"). The License shall be deemed effective as
+of the date CC0 was applied by Affirmer to the Work. Should any part of the
+License for any reason be judged legally invalid or ineffective under
+applicable law, such partial invalidity or ineffectiveness shall not
+invalidate the remainder of the License, and in such case Affirmer hereby
+affirms that he or she will not (i) exercise any of his or her remaining
+Copyright and Related Rights in the Work or (ii) assert any associated claims
+and causes of action with respect to the Work, in either case contrary to
+Affirmer's express Statement of Purpose.
+
+**4. Limitations and Disclaimers.**
+
+  a. No trademark or patent rights held by Affirmer are waived, abandoned,
+  surrendered, licensed or otherwise affected by this document.
+
+  b. Affirmer offers the Work as-is and makes no representations or warranties
+  of any kind concerning the Work, express, implied, statutory or otherwise,
+  including without limitation warranties of title, merchantability, fitness
+  for a particular purpose, non infringement, or the absence of latent or
+  other defects, accuracy, or the present or absence of errors, whether or not
+  discoverable, all to the greatest extent permissible under applicable law.
+
+  c. Affirmer disclaims responsibility for clearing rights of other persons
+  that may apply to the Work or any use thereof, including without limitation
+  any person's Copyright and Related Rights in the Work. Further, Affirmer
+  disclaims responsibility for obtaining any necessary consents, permissions
+  or other rights required for any use of the Work.
+
+  d. Affirmer understands and acknowledges that Creative Commons is not a
+  party to this document and has no duty or obligation with respect to this
+  CC0 or use of the Work.
+
+For more information, please see
+<http://creativecommons.org/publicdomain/zero/1.0/>
+
+
+===== Maki-LICENSE.txt =====
+CC0 1.0 Universal
+
+Statement of Purpose
+
+The laws of most jurisdictions throughout the world automatically confer
+exclusive Copyright and Related Rights (defined below) upon the creator and
+subsequent owner(s) (each and all, an "owner") of an original work of
+authorship and/or a database (each, a "Work").
+
+Certain owners wish to permanently relinquish those rights to a Work for the
+purpose of contributing to a commons of creative, cultural and scientific
+works ("Commons") that the public can reliably and without fear of later
+claims of infringement build upon, modify, incorporate in other works, reuse
+and redistribute as freely as possible in any form whatsoever and for any
+purposes, including without limitation commercial purposes. These owners may
+contribute to the Commons to promote the ideal of a free culture and the
+further production of creative, cultural and scientific works, or to gain
+reputation or greater distribution for their Work in part through the use and
+efforts of others.
+
+For these and/or other purposes and motivations, and without any expectation
+of additional consideration or compensation, the person associating CC0 with a
+Work (the "Affirmer"), to the extent that he or she is an owner of Copyright
+and Related Rights in the Work, voluntarily elects to apply CC0 to the Work
+and publicly distribute the Work under its terms, with knowledge of his or her
+Copyright and Related Rights in the Work and the meaning and intended legal
+effect of CC0 on those rights.
+
+1. Copyright and Related Rights. A Work made available under CC0 may be
+protected by copyright and related or neighboring rights ("Copyright and
+Related Rights"). Copyright and Related Rights include, but are not limited
+to, the following:
+
+  i. the right to reproduce, adapt, distribute, perform, display, communicate,
+  and translate a Work;
+
+  ii. moral rights retained by the original author(s) and/or performer(s);
+
+  iii. publicity and privacy rights pertaining to a person's image or likeness
+  depicted in a Work;
+
+  iv. rights protecting against unfair competition in regards to a Work,
+  subject to the limitations in paragraph 4(a), below;
+
+  v. rights protecting the extraction, dissemination, use and reuse of data in
+  a Work;
+
+  vi. database rights (such as those arising under Directive 96/9/EC of the
+  European Parliament and of the Council of 11 March 1996 on the legal
+  protection of databases, and under any national implementation thereof,
+  including any amended or successor version of such directive); and
+
+  vii. other similar, equivalent or corresponding rights throughout the world
+  based on applicable law or treaty, and any national implementations thereof.
+
+2. Waiver. To the greatest extent permitted by, but not in contravention of,
+applicable law, Affirmer hereby overtly, fully, permanently, irrevocably and
+unconditionally waives, abandons, and surrenders all of Affirmer's Copyright
+and Related Rights and associated claims and causes of action, whether now
+known or unknown (including existing as well as future claims and causes of
+action), in the Work (i) in all territories worldwide, (ii) for the maximum
+duration provided by applicable law or treaty (including future time
+extensions), (iii) in any current or future medium and for any number of
+copies, and (iv) for any purpose whatsoever, including without limitation
+commercial, advertising or promotional purposes (the "Waiver"). Affirmer makes
+the Waiver for the benefit of each member of the public at large and to the
+detriment of Affirmer's heirs and successors, fully intending that such Waiver
+shall not be subject to revocation, rescission, cancellation, termination, or
+any other legal or equitable action to disrupt the quiet enjoyment of the Work
+by the public as contemplated by Affirmer's express Statement of Purpose.
+
+3. Public License Fallback. Should any part of the Waiver for any reason be
+judged legally invalid or ineffective under applicable law, then the Waiver
+shall be preserved to the maximum extent permitted taking into account
+Affirmer's express Statement of Purpose. In addition, to the extent the Waiver
+is so judged Affirmer hereby grants to each affected person a royalty-free,
+non transferable, non sublicensable, non exclusive, irrevocable and
+unconditional license to exercise Affirmer's Copyright and Related Rights in
+the Work (i) in all territories worldwide, (ii) for the maximum duration
+provided by applicable law or treaty (including future time extensions), (iii)
+in any current or future medium and for any number of copies, and (iv) for any
+purpose whatsoever, including without limitation commercial, advertising or
+promotional purposes (the "License"). The License shall be deemed effective as
+of the date CC0 was applied by Affirmer to the Work. Should any part of the
+License for any reason be judged legally invalid or ineffective under
+applicable law, such partial invalidity or ineffectiveness shall not
+invalidate the remainder of the License, and in such case Affirmer hereby
+affirms that he or she will not (i) exercise any of his or her remaining
+Copyright and Related Rights in the Work or (ii) assert any associated claims
+and causes of action with respect to the Work, in either case contrary to
+Affirmer's express Statement of Purpose.
+
+4. Limitations and Disclaimers.
+
+  a. No trademark or patent rights held by Affirmer are waived, abandoned,
+  surrendered, licensed or otherwise affected by this document.
+
+  b. Affirmer offers the Work as-is and makes no representations or warranties
+  of any kind concerning the Work, express, implied, statutory or otherwise,
+  including without limitation warranties of title, merchantability, fitness
+  for a particular purpose, non infringement, or the absence of latent or
+  other defects, accuracy, or the present or absence of errors, whether or not
+  discoverable, all to the greatest extent permissible under applicable law.
+
+  c. Affirmer disclaims responsibility for clearing rights of other persons
+  that may apply to the Work or any use thereof, including without limitation
+  any person's Copyright and Related Rights in the Work. Further, Affirmer
+  disclaims responsibility for obtaining any necessary consents, permissions
+  or other rights required for any use of the Work.
+
+  d. Affirmer understands and acknowledges that Creative Commons is not a
+  party to this document and has no duty or obligation with respect to this
+  CC0 or use of the Work.
+
+For more information, please see
+<http://creativecommons.org/publicdomain/zero/1.0/>
+
+
+===== SOURCES.json =====
+{
+  "libraries": {
+    "osm-carto": "https://github.com/openstreetmap-carto/openstreetmap-carto/tree/master/symbols",
+    "temaki": "https://github.com/rapideditor/temaki/tree/main/icons",
+    "maki": "https://github.com/mapbox/maki/tree/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons"
+  },
+  "license": "CC0-1.0",
+  "files": [
+    {
+      "file": "osm-carto/aerodrome.svg",
+      "sha256": "667f5ab1d34922fba0e63aba7740fd4a7e13e29a7c08be735702b96d7e64a84c",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/aerodrome.svg"
+    },
+    {
+      "file": "osm-carto/arete-mid.svg",
+      "sha256": "16e2dbbba2d3b797b519a58e03c784a281da96ab04fb9be1b3b0da39b8a1466b",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/arete-mid.svg"
+    },
+    {
+      "file": "osm-carto/arete2.svg",
+      "sha256": "85b23d091fa3d6522fa5d6892fb4fd748104c815be9f5e8cdbf5ce59d70e5c89",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/arete2.svg"
+    },
+    {
+      "file": "osm-carto/artwork.svg",
+      "sha256": "0318ab860f64b94e54086673d6965f14262372f760c25458e5e677e2c7b398c0",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/tourism/artwork.svg"
+    },
+    {
+      "file": "osm-carto/atm.svg",
+      "sha256": "cfecb3a838b2c7685d4d01ab185d0a23a583961363cadbb8062eb98446ebe0d9",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/atm.svg"
+    },
+    {
+      "file": "osm-carto/bakery.svg",
+      "sha256": "64d16f0aba42d9033f571757ccf73ae264c84f79dd4287631c23879bac95fb72",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/shop/bakery.svg"
+    },
+    {
+      "file": "osm-carto/bank.svg",
+      "sha256": "0d43d4aa4ba7d650f8ab342d6a081bbea304a17e2f7908ddfbb600b5b2bbfcd9",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/bank.svg"
+    },
+    {
+      "file": "osm-carto/bar.svg",
+      "sha256": "c9ae6987b9598ba7254adfc3e6810e6941de4b8fc7bb08ee8be5c31a059627ef",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/bar.svg"
+    },
+    {
+      "file": "osm-carto/bench.svg",
+      "sha256": "285f3ffc6775d313d291f052f2a66248b48d5578d87aab225d9a1e038e00cd32",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/bench.svg"
+    },
+    {
+      "file": "osm-carto/bicycle_parking.svg",
+      "sha256": "fada4e17f78de900a71da8ac1c50a0d1915e878948c516aa993f6d6c6031d927",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/bicycle_parking.svg"
+    },
+    {
+      "file": "osm-carto/board.svg",
+      "sha256": "6fb16855b1a5cfe683a27006dccae3e8f6579f2b239eb04c12f2ab88f3de27e0",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/tourism/board.svg"
+    },
+    {
+      "file": "osm-carto/bus_stop.svg",
+      "sha256": "70211b7097845fad7e68c92f53305850195ea2089776a4aeb642fb02948af50c",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/highway/bus_stop.svg"
+    },
+    {
+      "file": "osm-carto/cafe.svg",
+      "sha256": "8b48c7a4e7468c5b216a686c1a3d3b72af167021af32a09aec009fb8f8f16abd",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/cafe.svg"
+    },
+    {
+      "file": "osm-carto/camping.svg",
+      "sha256": "715640cbe3b2ad4d6502fe5f0c3394c816ad149ab0f7a1b7a6af2461ed9a4b51",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/tourism/camping.svg"
+    },
+    {
+      "file": "osm-carto/caravan_park.svg",
+      "sha256": "ea69944a40b5555b83075f43426a154449894efb4eef5c4669284c36237ecab1",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/tourism/caravan_park.svg"
+    },
+    {
+      "file": "osm-carto/charging_station.svg",
+      "sha256": "2be9508681a0aaf4ec59acffb190c34ebc86042021a390b32d01f4e4790fae93",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/charging_station.svg"
+    },
+    {
+      "file": "osm-carto/cinema.svg",
+      "sha256": "1ed7218e6f5d4849d5be95dce7ba26441f44bca56dc117baacd5f8c12bfc8da3",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/cinema.svg"
+    },
+    {
+      "file": "osm-carto/cliff.svg",
+      "sha256": "bca0e2cd36870b4ceb44a79495961618fbd37aa8fd2d83466828bbda252f6e8e",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/cliff.svg"
+    },
+    {
+      "file": "osm-carto/cliff2.svg",
+      "sha256": "1baa33938d446dd94bb1495eeed69097f723a523295cd39b16baa4fe61af2747",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/cliff2.svg"
+    },
+    {
+      "file": "osm-carto/clothes.svg",
+      "sha256": "d424d6d98d07011d9bb9138bfc2fed5832e74abaf2c81779ee9fb87f53c45baf",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/shop/clothes.svg"
+    },
+    {
+      "file": "osm-carto/community_centre.svg",
+      "sha256": "c4b5351d2bd054921b6af79967bbc01deb1c8e85eb2367a2c7d5a6e979265c81",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/community_centre.svg"
+    },
+    {
+      "file": "osm-carto/convenience.svg",
+      "sha256": "f90943911819d00c02d69236fd79638f16706c2ba675249324f67afd4e81af39",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/shop/convenience.svg"
+    },
+    {
+      "file": "osm-carto/courthouse.svg",
+      "sha256": "1e92ea5a8a4f7f93f104ffe56af854e13ca01c03da13b35960b38f1a8388c845",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/courthouse.svg"
+    },
+    {
+      "file": "osm-carto/doctors.svg",
+      "sha256": "c0c06629a38b207f3bbb189e94dbd9fc22aa3609fa573aa928ebf05172959703",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/doctors.svg"
+    },
+    {
+      "file": "osm-carto/drinking_water.svg",
+      "sha256": "44e0b43cf764c41af668696267033d4fbd72e261e3ed5fbe4c05dbe214e33fb0",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/drinking_water.svg"
+    },
+    {
+      "file": "osm-carto/embankment.svg",
+      "sha256": "f5e22a31ea3e9d5af6df02eb67f099855ba04d05830780b3b397b0b218e360a3",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/embankment.svg"
+    },
+    {
+      "file": "osm-carto/entrance.svg",
+      "sha256": "aa042bae22fd30d51e818517ecd847e183278f4c1edcb9fd6c3891f2c5e91508",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/entrance.svg"
+    },
+    {
+      "file": "osm-carto/fast_food.svg",
+      "sha256": "8deeb98bdab8621cbb8a865dda165076be8c624debcbdb47960c9317136b62f5",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/fast_food.svg"
+    },
+    {
+      "file": "osm-carto/ferry.svg",
+      "sha256": "2fb365b7fc6d323df16fced1fa7ee7ece8022acca211f6d84ec54492f7714e94",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/ferry.svg"
+    },
+    {
+      "file": "osm-carto/firestation.svg",
+      "sha256": "ff00909e2ea4a434bd5bdf4d341838084400eb219df9bd62672c4fd6837cfc6b",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/firestation.svg"
+    },
+    {
+      "file": "osm-carto/fuel.svg",
+      "sha256": "dee78da555d9e86d659d2af7546f5bb8785bf2662cbc99c21d0441173e613d7d",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/fuel.svg"
+    },
+    {
+      "file": "osm-carto/gate.svg",
+      "sha256": "72b8d39fee745e92519da28cd8638d0666afde000dd24849e343b59f52f5fcc8",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/barrier/gate.svg"
+    },
+    {
+      "file": "osm-carto/hairdresser.svg",
+      "sha256": "8f16e377d1763708b4f7fc1a032871bb9f80f5005dc2c92920c17919ea39df50",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/shop/hairdresser.svg"
+    },
+    {
+      "file": "osm-carto/helipad.svg",
+      "sha256": "8f786094d035975d521f9abce525a719e1c071d412152edae1bb899745643561",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/helipad.svg"
+    },
+    {
+      "file": "osm-carto/hospital.svg",
+      "sha256": "decc79834f094d3acbf4555472a9c79d816b1c08f368a6b70fab45e0f7629344",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/hospital.svg"
+    },
+    {
+      "file": "osm-carto/hotel.svg",
+      "sha256": "4b42ee7309d0158381adc45831754960c279e46f734a735a1377f3eab05906f1",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/tourism/hotel.svg"
+    },
+    {
+      "file": "osm-carto/level_crossing.svg",
+      "sha256": "9bd5a4dada541b59131e368322d3cf809b87d22e7d6ef34b0cad3166973f2d98"
+    },
+    {
+      "file": "osm-carto/level_crossing2.svg",
+      "sha256": "085dee2ec8f236ba35708b19180dc184f5362ce949dd396a4c690175450eefbd",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/barrier/level_crossing2.svg"
+    },
+    {
+      "file": "osm-carto/library.svg",
+      "sha256": "635481e6e2e134afbb171b03c1e4d1a379ef2b0782ec90c6b5d9a873a35aa793",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/library.svg"
+    },
+    {
+      "file": "osm-carto/lighthouse.svg",
+      "sha256": "3a62e18c4d42dd9e0c6ac6f8d6ecfd408084ca9c6886143d1b476edc1d78932f",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/man_made/lighthouse.svg"
+    },
+    {
+      "file": "osm-carto/museum.svg",
+      "sha256": "24ea20377e04aae9c88e862cbba5d99cf556ff53a93bea2f244fd5da54b29a7e",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/tourism/museum.svg"
+    },
+    {
+      "file": "osm-carto/parking.svg",
+      "sha256": "6a1cc7d628aba244119845ab56781b0b9643ba670ea33236a41f71245984a0aa",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/parking.svg"
+    },
+    {
+      "file": "osm-carto/parking_entrance_multistorey.svg",
+      "sha256": "332ee80e3b77fa5d4342745c01b8cd524d9814988bcc2f381240d5dbe35a96a5"
+    },
+    {
+      "file": "osm-carto/peak.svg",
+      "sha256": "ad20d272b38cd2064d6701d52f930f529eb3fa587e209ceccd32b721511c5f9a",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/natural/peak.svg"
+    },
+    {
+      "file": "osm-carto/pharmacy.svg",
+      "sha256": "86456fd8bb35e4515dece2950bea3be4f412cdba717b89d8cda6323980b4c67a",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/pharmacy.svg"
+    },
+    {
+      "file": "osm-carto/picnic.svg",
+      "sha256": "41a573f4296b9604729ef8806f0f9035acff5971feedb2482147f47d2c1e54f7",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/tourism/picnic.svg"
+    },
+    {
+      "file": "osm-carto/place_of_worship.svg",
+      "sha256": "93757f69b5fb458c0ec23dbdd33379729666727e6c0d83eb20787e528273602a",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/place_of_worship.svg"
+    },
+    {
+      "file": "osm-carto/police.svg",
+      "sha256": "39689575f50551ace5b4dbbedfdfb15463d6812ca7d2ecef6d813afb8fe8e902",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/police.svg"
+    },
+    {
+      "file": "osm-carto/post_box.svg",
+      "sha256": "e273688cae36f94c3ad293b00b43329ea2456d9bd05c55ddfd860fd68405dd48",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/post_box.svg"
+    },
+    {
+      "file": "osm-carto/post_office.svg",
+      "sha256": "8c0dad49b74f18cbadcfc5302c679385220de46ba4ca71b58a8651f5833bfac3",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/post_office.svg"
+    },
+    {
+      "file": "osm-carto/power_tower.svg",
+      "sha256": "7b51e7030c20c08989f18f5d0a51c2dcfe8060067ca97bc0dd00863fc06f85d3",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/man_made/power_tower.svg"
+    },
+    {
+      "file": "osm-carto/power_tower_small.svg",
+      "sha256": "2c4d592080e7db2c06b69b1babc72bfd3beb45e1d824e2727280f06e02561ba7"
+    },
+    {
+      "file": "osm-carto/pub.svg",
+      "sha256": "0ae01e883ab80576eb39eeb93f455a2206ff4b7e17176b5b98396d02de481e56",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/pub.svg"
+    },
+    {
+      "file": "osm-carto/recycling.svg",
+      "sha256": "d276130114798f11bed1d250f7343972e1069ff2cc68d4a88b9d2dcec391455c",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/recycling.svg"
+    },
+    {
+      "file": "osm-carto/restaurant.svg",
+      "sha256": "679db57a6968c01d3cdbf5222b0c04a6559e64a46ebf2d43ab090b00e994f4ca",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/restaurant.svg"
+    },
+    {
+      "file": "osm-carto/ridge-mid.svg",
+      "sha256": "1c4687d446ef908daba00041667d9c2de9091d8f4e876eeee743de018e419258",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/ridge-mid.svg"
+    },
+    {
+      "file": "osm-carto/ridge2.svg",
+      "sha256": "cef8e24957fe48a436db7e86c8f8fdc405a8a749c6146346dd830511144bf8dd",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/ridge2.svg"
+    },
+    {
+      "file": "osm-carto/shelter.svg",
+      "sha256": "08e240fc41a0ba7d5e94f12a06a02d2c77539a0480b36b1f9ce1aa58643f4689"
+    },
+    {
+      "file": "osm-carto/spring.svg",
+      "sha256": "13c2245ea47df422a11b1943fdea16ff1fda5ca294a4e66a4681f2a41e6dafa5",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/natural/spring.svg"
+    },
+    {
+      "file": "osm-carto/square.svg",
+      "sha256": "6de1c4ce271d7e0663dd0f1f4489d4d015f0a5243c6bdab5da223aac123611f2",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/square.svg"
+    },
+    {
+      "file": "osm-carto/square4_in6.svg",
+      "sha256": "ee660482f22c67442a2aa5fa1ab9587fbb2ea99bf24aa18123f068a8e8d0344f"
+    },
+    {
+      "file": "osm-carto/supermarket.svg",
+      "sha256": "e8be9fdcd762c147354097e265c9f79a4b37313333e69b8f5fae515557e37d83",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/shop/supermarket.svg"
+    },
+    {
+      "file": "osm-carto/taxi.svg",
+      "sha256": "2d7956f682a16a730ffa7eb2f233064cb4a44ecb8ddc4348b333bcc25c516ecf",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/taxi.svg"
+    },
+    {
+      "file": "osm-carto/telephone.svg",
+      "sha256": "08f31fc258b2821b045179468bfece88a536c2d6ef620ca3d01c2f8f0845d59d"
+    },
+    {
+      "file": "osm-carto/theatre.svg",
+      "sha256": "486dc0bbb11c10c582175f8a47c60c0f0848be2160f9ab920abc5cb80730e109",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/theatre.svg"
+    },
+    {
+      "file": "osm-carto/toilets.svg",
+      "sha256": "bf3dac7c8fa59a807d64adf8e2f942712ac32d96fd4abe34ce8a314ffaf3b452",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/toilets.svg"
+    },
+    {
+      "file": "osm-carto/tower_generic.svg",
+      "sha256": "5944d4b869c1b8b0da8b798b1fa0ccfeaaa32de65089526d1247de5dedc33217",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/man_made/tower_generic.svg"
+    },
+    {
+      "file": "osm-carto/town_hall.svg",
+      "sha256": "cabb40ef1df0e28bbb4ae7175dd4ae76c29347d39a77068d3bb4d5b6f3baaa07",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/town_hall.svg"
+    },
+    {
+      "file": "osm-carto/traffic_light.svg",
+      "sha256": "5a6dce67b4365a7239e2c97c9d5ead972c976a60ec9806275ae17cc43b2dd321",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/highway/traffic_light.svg"
+    },
+    {
+      "file": "osm-carto/viewpoint.svg",
+      "sha256": "c33857b6d63cf9699d067745f8c56d7caa822df9c8ed1f198a7ab68240a64a6e",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/tourism/viewpoint.svg"
+    },
+    {
+      "file": "osm-carto/waste_basket.svg",
+      "sha256": "4f55ddab5627139858a67b22875978e56977f1b4e45215e38a6807a045d8c401",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/amenity/waste_basket.svg"
+    },
+    {
+      "file": "osm-carto/water_tower.svg",
+      "sha256": "caef0791d0012b481d120c2288537e834006f9662a1d3261f58b9e1cc2552124",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/man_made/water_tower.svg"
+    },
+    {
+      "file": "osm-carto/windmill.svg",
+      "sha256": "faa3dc76cbb72293ae9fa9d07fd410faf1b7754826c9286f0e257d705ba4939c",
+      "source": "https://github.com/openstreetmap-carto/openstreetmap-carto/blob/1cc4b89c48e4385b607d63156d6f8f1eea8b35a2/symbols/man_made/windmill.svg"
+    },
+    {
+      "file": "temaki/boulder1.svg",
+      "sha256": "8dd3ec81fda3eb82f4496bbc6d0d7017925af64eac38328173703be5c001806d",
+      "source": "https://github.com/rapideditor/temaki/blob/6d9ac860d1d615d4449aab049f630d25d036c19e/icons/boulder1.svg"
+    },
+    {
+      "file": "temaki/crossing_markings-zebra.svg",
+      "sha256": "11f9ba5d3053bcb5d760371572046cf62c559a45780527e447441f683615ba1e",
+      "source": "https://github.com/rapideditor/temaki/blob/main/icons/crossing_markings-zebra.svg"
+    },
+    {
+      "file": "temaki/school.svg",
+      "sha256": "b7c83bc354ff67dc54390a11f05251f684bfd41dab69bb64403bef3f29afed70",
+      "source": "https://github.com/rapideditor/temaki/blob/6d9ac860d1d615d4449aab049f630d25d036c19e/icons/school.svg"
+    },
+    {
+      "file": "temaki/shopping_mall.svg",
+      "sha256": "ebf4d8c04db109042eeef20023b3ef7b54d7034745c67dc0946a45785f20d51c",
+      "source": "https://github.com/rapideditor/temaki/blob/6d9ac860d1d615d4449aab049f630d25d036c19e/icons/shopping_mall.svg"
+    },
+    {
+      "file": "temaki/sign_and_bench.svg",
+      "sha256": "6ede127b88133261e80ad22024261d39a0131a0d2fa547208e1e138a6c651f4d",
+      "source": "https://github.com/rapideditor/temaki/blob/6d9ac860d1d615d4449aab049f630d25d036c19e/icons/sign_and_bench.svg"
+    },
+    {
+      "file": "temaki/zoo.svg",
+      "sha256": "8e5d078c59db08d443ec7aa8fec59ad210309499d7b85466de8e1f5c55dfaa07",
+      "source": "https://github.com/rapideditor/temaki/blob/6d9ac860d1d615d4449aab049f630d25d036c19e/icons/zoo.svg"
+    },
+    {
+      "file": "maki/entrance-alt1.svg",
+      "sha256": "354cd6ad6c35446f8a2d1f7d5732b2e3212ab112037fa563506dc0e2d4582e1a",
+      "source": "https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/entrance-alt1.svg"
+    },
+    {
+      "file": "maki/school.svg",
+      "sha256": "d6ac77a39471c0aed307926c7aad7f12a0039ffa01a053c1cdc87f35a4553bda",
+      "source": "https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/school.svg"
+    },
+    {
+      "file": "maki/star.svg",
+      "sha256": "cc88be8f5e8bd45cf1b6acf6ad5d8d0c39b53431c15907cce4ee8c21ea318045",
+      "source": "https://github.com/mapbox/maki/blob/28e2a3602e4bde033a1dd388e86e9c117b425e34/icons/star.svg"
+    }
+  ]
+}

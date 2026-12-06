@@ -1,0 +1,136 @@
+{
+  "format": "ofmp-building-generator",
+  "version": 1,
+  "coordinateSystem": "local-relative",
+  "unitsPerMeter": 10,
+  "binaryCodec": "src/binary-pack.mjs",
+  "ofmpRuntime": {
+    "module": "src/index.mjs",
+    "entry": "../../scripts/building/build/generate-ofmp.mjs",
+    "projectFormat": "OFMP v5",
+    "roadWidthInsetMeters": "half road width only; innerSetback defaults to 0",
+    "randomness": "fresh UUID when --seed is omitted; explicit seed is reproducible",
+    "cityEdge": {
+      "extract": "extractEdgeTarget",
+      "place": "placeEdgeTemplate",
+      "generate": "generateOfmpProject({project,pack,edgeTarget,seed})",
+      "source": "single-contiguous-real-block-fragment",
+      "rigidScaleRange": [
+        0.92,
+        1.08
+      ]
+    },
+    "matching": {
+      "method": "ordered-road-chain-and-corner-structure",
+      "buildingWalls": "diagnostics-only",
+      "lanes": "actual half-width surfaces; dead-end-led geometric partition with continuous whole/composite probability",
+      "sourceTransfer": "complete source layouts with uniform rigid transform; no fabricated or silently deleted buildings",
+      "search": "fixed descriptor shortlist and beam limits; no elapsed-time cutoff",
+      "initialization": "readPack prepares immutable source geometry; reuse the decoded pack"
+    }
+  },
+  "styles": {
+    "japan": {
+      "dataDir": "data/japan",
+      "binary": "data/japan/templates-v1.ogb.br",
+      "templateCount": 5562,
+      "templateBuildings": 86698,
+      "binaryBytes": 1797038
+    },
+    "europe": {
+      "dataDir": "data/europe",
+      "binary": "data/europe/templates-v1.ogb.br",
+      "templateCount": 1570,
+      "templateBuildings": 15771,
+      "binaryBytes": 495189,
+      "sourceStatus": "1570 complete source blocks retained from the existing Europe-focused OSM collection; each has median building footprint >=120 m², blocks with >=50% explicitly house-like buildings require >=180 m², industrial footprint share <=25%; industrial-source windows additionally need >=50% explicit urban/residential/retail/office footprint evidence; office buildings are allowed, and every building in each retained source block is preserved.",
+      "minimumMedianBuildingFootprintM2": 120,
+      "houseDominanceRatio": 0.5,
+      "houseDominantMinimumMedianBuildingFootprintM2": 180,
+      "maximumIndustrialFootprintShare": 0.25,
+      "boundaryRoadPolicy": "all",
+      "industrialSourceMinimumUrbanFootprintShare": 0.5
+    },
+    "north-america": {
+      "dataDir": "data/north-america",
+      "binary": "data/north-america/templates-v1.ogb.br",
+      "templateCount": 6001,
+      "templateBuildings": 79952,
+      "binaryBytes": 1780209
+    },
+    "china": {
+      "dataDir": "data/china",
+      "binary": "data/china/templates-v1.ogb.br",
+      "templateCount": 3661,
+      "templateBuildings": 12780,
+      "binaryBytes": 465276,
+      "boundaryRoadPolicy": "tertiary-and-above-only"
+    },
+    "global-office": {
+      "dataDir": "data/global-office",
+      "binary": "data/global-office/templates-v1.ogb.br",
+      "templateCount": 1006,
+      "templateBuildings": 4229,
+      "binaryBytes": 310954,
+      "boundaryRoadPolicy": "tertiary-and-above-only",
+      "stitching": "low-probability-recovery",
+      "sourceStatus": "1006 unique valid templates after strict explicit-office/high-rise footprint and road-face filtering; 41 office source windows were downloaded, 16 representative windows manually audited, and duplicate block geometries after binary coordinate anchoring were removed"
+    },
+    "global-industrial": {
+      "dataDir": "data/global-industrial",
+      "binary": "data/global-industrial/templates-v1.ogb.br",
+      "templateCount": 1588,
+      "templateBuildings": 6044,
+      "binaryBytes": 295159,
+      "boundaryRoadPolicy": "tertiary-and-above-only",
+      "stitching": "low-probability-recovery",
+      "sourceStatus": "1,524 style-pure training blocks from 3,972 screened windows across downloaded global OSM extracts; every derived face meets local industrial coverage, major-road boundary and residential-contamination thresholds"
+    },
+    "global-mixed-residential": {
+      "dataDir": "data/global-mixed-residential",
+      "binary": "data/global-mixed-residential/templates-v1.ogb.br",
+      "templateCount": 4776,
+      "templateBuildings": 61919,
+      "binaryBytes": 1683367,
+      "boundaryRoadPolicy": "ordinary-road-and-major-road-context",
+      "stitching": "medium-probability-composite",
+      "sourceStatus": "4,603 mixed urban and inner-suburban residential blocks; typed evidence favors apartments, terraces, townhouses and other non-detached footprints, with detached-house dominance excluded"
+    },
+    "global-commercial": {
+      "dataDir": "data/global-commercial",
+      "binary": "data/global-commercial/templates-v1.ogb.br",
+      "templateCount": 1991,
+      "templateBuildings": 17066,
+      "binaryBytes": 287684,
+      "boundaryRoadPolicy": "all",
+      "stitching": "low-probability-recovery",
+      "sourceStatus": "1991 complete traditional-commercial templates; each face has coverage >=35%, explicit traditional-commercial footprint share >=50%, incompatible footprint share <=25%, and explicitly high-rise footprint <=25% (8 levels or 28m). Unknown-use buildings are retained only alongside a verified commercial majority."
+    }
+  },
+  "attribution": "© OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://www.openstreetmap.org/copyright",
+  "distribution": {
+    "node": ">=18",
+    "dependencies": [],
+    "runtimeDirectories": [
+      "src",
+      "data"
+    ],
+    "typescriptDeclarations": "src/index.d.ts",
+    "vendoredLibraries": [
+      {
+        "name": "polygon-clipping",
+        "version": "0.15.7",
+        "module": "src/vendor/polygon-clipping.cjs",
+        "license": "src/vendor/polygon-clipping.LICENSE.md",
+        "includedLicenses": [
+          "src/vendor/polygon-clipping.LICENSE.md",
+          "src/vendor/splaytree.LICENSE",
+          "src/vendor/robust-predicates.LICENSE",
+          "src/vendor/Apache-2.0.LICENSE"
+        ]
+      }
+    ]
+  }
+}

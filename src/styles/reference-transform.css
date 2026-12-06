@@ -1,0 +1,33 @@
+.reference-transform-panel,
+.object-transform-panel { display: grid; gap: var(--ui-space-md, 12px); padding: 0; border: 0; background: none; }
+.transform-form { display: grid; gap: var(--ui-space-md, 12px); padding-top: var(--ui-space-md, 12px); }
+.transform-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ui-space-md, 12px); }
+.transform-grid label { display: grid; gap: var(--ui-space-sm, 8px); min-width: 0; }
+.transform-field { display: block; position: relative; min-width: 0; }
+.transform-field > span { position: absolute; top: 50%; right: 30px; transform: translateY(-50%); pointer-events: none; color: var(--studio-muted); font-size: var(--ui-note-size, 11px); }
+.transform-note, .transform-error { margin: 0; font-size: var(--ui-note-size, 11px); line-height: 1.6; }
+.transform-note { color: var(--studio-muted); }
+.transform-error { color: #e7a194; }
+.transform-error:empty { display: none; }
+.transform-direction-field { display: grid; align-content: end; padding-bottom: 5px; min-width: 0; }
+.transform-direction-buttons { display: flex; gap: 6px; }
+.transform-grid:has(> .transform-direction-field) { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.transform-direction-field { order: 1; }
+.transform-flip-button { display: inline-flex; gap: 6px; align-items: center; justify-content: center; min-width: 0; }
+.transform-flip-button svg { width: 18px; height: 18px; flex: none; }
+.workspace aside .transform-aspect-control { color: var(--studio-muted, #9aabb4); font-size: var(--ui-font-size, 12px); }
+.transform-flip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ui-space-sm, 8px); }
+.workspace aside .transform-aspect-control { display: flex; align-items: center; gap: 8px; margin: 0; }
+.workspace aside .transform-icon-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; min-width: 22px; height: 22px; min-height: 22px; padding: 2px; margin: 0;
+  border: 1px solid #475b63; border-radius: 3px; background: #192328; color: #b8cbd4;
+}
+.workspace aside .transform-icon-toggle svg { width: 16px; height: 16px; pointer-events: none; }
+.workspace aside .transform-icon-toggle.active { background: #345c50; border-color: #6ba486; color: #ddffec; }
+.workspace aside .transform-icon-toggle:hover:not(:disabled) { border-color: #8ed8b3; }
+.workspace aside .transform-icon-toggle:focus-visible { outline: 2px solid #8ed8b3; outline-offset: 2px; }
+.transform-actions { display: flex; gap: var(--ui-space-sm, 8px); }
+.transform-actions .primary { flex: 1; }
+.reference-transform-panel :disabled,
+.object-transform-panel :disabled { opacity: .5; cursor: default; }

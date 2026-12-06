@@ -1,0 +1,55 @@
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+contextBridge.exposeInMainWorld('desktop', {
+  platform: process.platform,
+  systemLanguage: ipcRenderer.sendSync('system-language'),
+  onShortcutSpace: callback => { ipcRenderer.on('shortcut-space', (_, events) => callback(events)); },
+  ...(process.platform === 'win32' && {
+    setShortcutSpaceScope: scope => ipcRenderer.send('shortcut-space-scope', scope),
+  }),
+  startupStatus: (step, message, locale) => ipcRenderer.send('startup-status', step, message, locale),
+  revealEditorWindow: () => ipcRenderer.invoke('startup-reveal'),
+  onWelcomeProject: fn => ipcRenderer.on('welcome-project', (_, project) => fn(project)),
+  windowAction: (action) => ipcRenderer.send('window-action', action),
+  onWindowStateChange: (fn) => ipcRenderer.on('window-state', (_, state) => fn(state)),
+  onWindowRestored: (fn) => ipcRenderer.on('window-restored', () => fn()),
+  filePath: (file) => webUtils.getPathForFile(file),
+  svgImage: (file, href) => ipcRenderer.invoke('svg-image', { file, href }),
+  onPrepareClose: (fn) => ipcRenderer.on('prepare-close', () => fn()),
+  readyToClose: (canClose = true) => ipcRenderer.send('ready-close', canClose),
+  saveHistory: (payload) => ipcRenderer.invoke('history-save', payload),
+  loadHistory: (id, lazy = false) => ipcRenderer.invoke('history-load', id, lazy),
+  readHistoryState: (id, state, knownAssets = []) => ipcRenderer.invoke('history-read', id, state, knownAssets),
+  listSnapshots: (id) => ipcRenderer.invoke('snapshot-list', id),
+  createSnapshot: (id, name, data) => ipcRenderer.invoke('snapshot-create', { id, name, data }),
+  readSnapshot: (id, snapshot) => ipcRenderer.invoke('snapshot-read', { id, snapshot }),
+  deleteSnapshot: (id, snapshot) => ipcRenderer.invoke('snapshot-delete', { id, snapshot }),
+  save: (name, data) => ipcRenderer.invoke('save', { name, data }),
+  readNameLibrary: () => ipcRenderer.invoke('name-library-read'),
+  writeNameLibrary: (value) => ipcRenderer.invoke('name-library-write', value),
+  saveProject: (name, data, saveAs = false) =>
+    ipcRenderer.invoke('save-project', { name, data, saveAs }),
+  autosave: (data) => ipcRenderer.invoke('autosave', data),
+  recover: () => ipcRenderer.invoke('recover'),
+  recoverProject: (id, draftOnly) => ipcRenderer.invoke('recover-project', id, draftOnly),
+  planetEditState: () => ipcRenderer.invoke('planet-edit-state'),
+  checkpointPlanetEdit: (state) => ipcRenderer.invoke('planet-edit-checkpoint', state),
+  forgetPlanetEdit: () => ipcRenderer.invoke('planet-edit-forget'),
+  openProject: (file, kind) => ipcRenderer.invoke('open-project', file, kind),
+  onProjectReading: fn => ipcRenderer.on('project-reading', () => fn()),
+  readArchiveProperties: (id, descriptors) => ipcRenderer.invoke('archive-properties', id, descriptors),
+  projectOpened: (token, metadata) => ipcRenderer.invoke('project-opened', token, metadata),
+  pendingProjects: () => ipcRenderer.invoke('pending-projects'),
+  onExternalProjects: fn => ipcRenderer.on('external-projects',()=>fn()),
+  recentFiles: () => ipcRenderer.invoke('recent-files'),
+  projectPath: (id) => ipcRenderer.invoke('project-path', id),
+  startupState: () => ipcRenderer.invoke('startup-state'),
+  writeClipboard: (text) => ipcRenderer.invoke('clipboard-write', text),
+  readClipboardImage: () => ipcRenderer.invoke('clipboard-image'),
+  decodeGeoTIFF: (data, mode) => ipcRenderer.invoke('decode-geotiff', data, mode),
+  readClipboard: () => ipcRenderer.invoke('clipboard-read'),
+});
+
+ipcRenderer.on('work-area', (_, insets) => {
+  for (const [side, value] of Object.entries(insets))
+    document.documentElement.style.setProperty('--work-' + side, Math.max(0, value) + 'px');
+});

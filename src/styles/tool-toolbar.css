@@ -1,0 +1,140 @@
+/* Keep the complete tool row usable with either inspector open. */
+body .canvas-bar {
+  flex-wrap: nowrap;
+  gap: 4px 8px;
+}
+body .canvas-bar > #tools {
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+body .canvas-bar > div:last-child {
+  flex: 0 0 auto;
+  gap: 2px;
+}
+body .canvas-bar .tool-icon-button {
+  --toolbar-icon-surface: #222e34;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 26px;
+  width: 26px;
+  min-width: 26px;
+  height: 28px;
+  padding: 4px;
+  margin: 0;
+}
+body .canvas-bar .tool-icon-button:hover {
+  --toolbar-icon-surface: #344952;
+}
+body .canvas-bar .tool-icon-button.active {
+  --toolbar-icon-surface: #345c50;
+}
+body .canvas-bar .tool-icon-button:focus-visible {
+  outline: 2px solid #8ed8b3;
+  outline-offset: -2px;
+}
+.tool-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  pointer-events: none;
+}
+#map[data-tool='insert'],
+#map[data-tool='insert'] * {
+  cursor: crosshair !important;
+}
+#map[data-tool='delete-node'],#map[data-tool='delete-node'] * { cursor:crosshair !important; }
+.toolbar-actions-popover {
+  position: fixed;
+  z-index: 10040;
+  width: 168px;
+  padding: 10px;
+  background: #202e34;
+  border: 1px solid #52676c;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px #0006;
+}
+.toolbar-actions-popover[hidden] { display: none; }
+.toolbar-actions-popover section { display: grid; grid-template-columns: repeat(3, 44px); gap: 6px; }
+.toolbar-actions-popover .tool-icon-button {
+  --toolbar-icon-surface: #26363e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 40px;
+  padding: 9px;
+  margin: 0;
+  border: 1px solid #42565f;
+  border-radius: 4px;
+  background: #26363e;
+  color: #cbdde5;
+}
+.toolbar-actions-popover .tool-icon-button:hover { --toolbar-icon-surface:#354c55; background:#354c55; border-color:#718e99; }
+.toolbar-actions-popover .tool-icon-button.active { --toolbar-icon-surface:#345c50; background:#345c50; border-color:#6da68f; }
+.toolbar-actions-popover .tool-icon-button:focus-visible { outline:2px solid #8ed8b3; outline-offset:1px; }
+.toolbar-actions-popover .tool-icon-button:disabled { opacity:.3; }
+body .workspace > main { min-width: 0; }
+body .canvas-bar { overflow-x: auto; scrollbar-width: thin; }
+body .canvas-bar.compact-icons { gap: 4px; padding-inline: 6px; }
+body .canvas-bar.compact-icons #tools, body .canvas-bar.compact-icons > div:last-child { gap: 0; }
+body .canvas-bar.compact-icons > #tools { flex: 0 0 auto; }
+body .canvas-bar.compact-icons .tool-icon-button {
+  flex-basis: 20px; width: 20px; min-width: 20px; height: 25px; padding: 3px 2px;
+}
+body .canvas-bar.compact-icons .tool-icon { width: 15px; height: 15px; }
+body .canvas-bar.compact-icons i { margin-inline: 2px; }
+.tool-toolbar-tooltip {
+  position: fixed;
+  z-index: 10050;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 10px 12px;
+  border: 1px solid #52676c;
+  border-radius: 5px;
+  background: #152126;
+  color: #e4efec;
+  box-shadow: 0 4px 14px #0004;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: normal;
+  pointer-events: none;
+}
+.tool-toolbar-tooltip[hidden] {
+  display: none;
+}
+.tool-toolbar-tooltip > strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: inherit;
+  font-weight: 700;
+}
+.tool-toolbar-tooltip > div {
+  color: #b7c9c9;
+}
+
+.canvas-bar button.tool-menu-arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 20px;
+  min-width: 20px;
+  height: 28px;
+  padding: 0 2px;
+  margin-left: -1px;
+  align-self: center;
+  border-radius: 5px;
+}
+.canvas-bar button.tool-menu-arrow::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  border-radius: 0 0 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+  opacity: .82;
+}
+body .canvas-bar button.tool-menu-arrow:hover::after { opacity: 1; }
+body .canvas-bar.compact-icons button.tool-menu-arrow { height: 25px; }

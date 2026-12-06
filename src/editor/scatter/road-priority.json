@@ -1,0 +1,247 @@
+{
+  "version": 2,
+  "license": "ODbL-1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "sources": [
+    {
+      "site": "berlin",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=13.371,52.51,13.389,52.52",
+      "bbox": [
+        52.51,
+        13.371,
+        52.52,
+        13.389
+      ],
+      "sha256": "bdcd1fbcc2f4110e1258fb15bbd818a0c7d357162cde9afd60d4363a4f144244",
+      "cachedFileUTC": "2026-10-30T17:36:53.634700+00:00",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors"
+    },
+    {
+      "site": "london",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=-0.148,51.5,-0.13,51.51",
+      "bbox": [
+        51.5,
+        -0.148,
+        51.51,
+        -0.13
+      ],
+      "sha256": "adf8fa45c178cc3ad665fd7a7205d8f89c70fbecc63bcceb9d329171ddbc504a",
+      "cachedFileUTC": "2026-10-30T17:37:08.457897+00:00",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors"
+    },
+    {
+      "site": "new-york",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=-73.983,40.769,-73.965,40.779",
+      "bbox": [
+        40.769,
+        -73.983,
+        40.779,
+        -73.965
+      ],
+      "sha256": "f13846de7deaf4756993b11803f9494e3df65c05e4c22e42ea88160c4575d3ec",
+      "cachedFileUTC": "2026-10-30T17:37:14.069580+00:00",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors"
+    },
+    {
+      "site": "paris",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=2.322,48.857,2.34,48.867",
+      "bbox": [
+        48.857,
+        2.322,
+        48.867,
+        2.34
+      ],
+      "sha256": "6712e7b5c4b4fd61c8d730171d3b5b9d14a989d44e53a3c9bc718fbdeaa8199d",
+      "cachedFileUTC": "2026-10-30T17:37:02.773385+00:00",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors"
+    },
+    {
+      "site": "shanghai",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=121.463,31.227,121.481,31.237",
+      "bbox": [
+        31.227,
+        121.463,
+        31.237,
+        121.481
+      ],
+      "sha256": "f438e42f35d8ac1498b21a0c66f4ba8672a24c7ffc4fe15b62d589dd7acc083a",
+      "cachedFileUTC": "2026-10-30T17:37:22.965144+00:00",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors"
+    },
+    {
+      "site": "tokyo",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=139.691,35.666,139.709,35.676",
+      "bbox": [
+        35.666,
+        139.691,
+        35.676,
+        139.709
+      ],
+      "sha256": "fe970d7d1352b1fc915bca49a0ff762248679b62e8201cb1a34eb8d3481bc5ee",
+      "cachedFileUTC": "2026-10-30T17:37:19.084631+00:00",
+      "license": "ODbL-1.0",
+      "attribution": "© OpenStreetMap contributors"
+    }
+  ],
+  "selectionPreference": "within each connected network, reciprocal-square priority for arterial, through and branch roles; a design preference, not a measured frequency",
+  "classification": "protected arterials and junction-graph leaf pruning",
+  "regularization": "one mean observed road-section exposure",
+  "totals": {
+    "bidirectional": {
+      "lengthM": 18221.21729541025,
+      "roads": 289,
+      "platforms": 63,
+      "platformsPerM": 0.0034575077492692598
+    },
+    "oneway": {
+      "lengthM": 45795.37649766363,
+      "roads": 509,
+      "platforms": 114,
+      "platformsPerM": 0.0024893342673100636
+    }
+  },
+  "cells": {
+    "bidirectional:primary:arterial": {
+      "type": "bidirectional",
+      "category": "primary",
+      "role": "arterial",
+      "lengthM": 2089.024948300155,
+      "roads": 48,
+      "platforms": 6,
+      "sites": [
+        "berlin",
+        "london",
+        "paris"
+      ],
+      "priorExposureM": 63.04919479380709,
+      "platformsPerM": 0.002889302443198069,
+      "multiplier": 0.8356604388836785
+    },
+    "bidirectional:secondary:arterial": {
+      "type": "bidirectional",
+      "category": "secondary",
+      "role": "arterial",
+      "lengthM": 5651.268805701725,
+      "roads": 80,
+      "platforms": 28,
+      "sites": [
+        "berlin",
+        "london",
+        "new-york",
+        "paris",
+        "shanghai"
+      ],
+      "priorExposureM": 63.04919479380709,
+      "platformsPerM": 0.0049381208881160935,
+      "multiplier": 1.4282313291010729
+    },
+    "bidirectional:tertiary:branch": {
+      "type": "bidirectional",
+      "category": "tertiary",
+      "role": "branch",
+      "lengthM": 127.5307953639448,
+      "roads": 8,
+      "platforms": 0,
+      "sites": [
+        "berlin"
+      ],
+      "priorExposureM": 63.04919479380709,
+      "platformsPerM": 0.0011438403339423624,
+      "multiplier": 0.3308279885082287
+    },
+    "oneway:tertiary:through": {
+      "type": "oneway",
+      "category": "tertiary",
+      "role": "through",
+      "lengthM": 10400.499851299784,
+      "roads": 99,
+      "platforms": 18,
+      "sites": [
+        "berlin",
+        "london",
+        "new-york",
+        "paris",
+        "shanghai",
+        "tokyo"
+      ],
+      "priorExposureM": 89.97127013293444,
+      "platformsPerM": 0.0017371925774222442,
+      "multiplier": 0.6978542818596346
+    },
+    "bidirectional:tertiary:through": {
+      "type": "bidirectional",
+      "category": "tertiary",
+      "role": "through",
+      "lengthM": 10353.392746044425,
+      "roads": 153,
+      "platforms": 29,
+      "sites": [
+        "berlin",
+        "london",
+        "paris",
+        "shanghai",
+        "tokyo"
+      ],
+      "priorExposureM": 63.04919479380709,
+      "platformsPerM": 0.0028049878495490896,
+      "multiplier": 0.8112744939304678
+    },
+    "oneway:secondary:arterial": {
+      "type": "oneway",
+      "category": "secondary",
+      "role": "arterial",
+      "lengthM": 12286.340636574208,
+      "roads": 125,
+      "platforms": 34,
+      "sites": [
+        "berlin",
+        "london",
+        "new-york",
+        "paris",
+        "shanghai",
+        "tokyo"
+      ],
+      "priorExposureM": 89.97127013293444,
+      "platformsPerM": 0.0027652800627356684,
+      "multiplier": 1.1108512420566916
+    },
+    "oneway:primary:arterial": {
+      "type": "oneway",
+      "category": "primary",
+      "role": "arterial",
+      "lengthM": 22860.906122936733,
+      "roads": 283,
+      "platforms": 62,
+      "sites": [
+        "berlin",
+        "london",
+        "new-york",
+        "paris",
+        "shanghai",
+        "tokyo"
+      ],
+      "priorExposureM": 89.97127013293444,
+      "platformsPerM": 0.002711180383221633,
+      "multiplier": 1.0891186526553915
+    },
+    "oneway:trunk:arterial": {
+      "type": "oneway",
+      "category": "trunk",
+      "role": "arterial",
+      "lengthM": 247.62988685289795,
+      "roads": 2,
+      "platforms": 0,
+      "sites": [
+        "shanghai"
+      ],
+      "priorExposureM": 89.97127013293444,
+      "platformsPerM": 0.0006634117246959645,
+      "multiplier": 0.26650166408259707
+    }
+  }
+}

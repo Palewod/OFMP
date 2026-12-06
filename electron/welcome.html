@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; object-src 'none'; base-uri 'none'" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OFMP</title>
+    <link rel="stylesheet" href="../src/styles/style.css" />
+    <link rel="stylesheet" href="../src/styles/advanced.css" />
+    <link rel="stylesheet" href="../src/styles/smart-roads.css" />
+    <link rel="stylesheet" href="../src/editor/ui/editor.css" />
+    <link rel="stylesheet" href="../src/editor/ui/name-generator.css" />
+    <link rel="stylesheet" href="../src/editor/ui/name-library.css" />
+    <link rel="stylesheet" href="../src/styles/reference-transform.css" />
+    <link rel="stylesheet" href="../src/styles/selection-tools.css" />
+    <link rel="stylesheet" href="../src/styles/tool-toolbar.css" />
+    <link rel="stylesheet" href="../src/styles/desktop.css" />
+    <link rel="stylesheet" href="../src/styles/welcome.css" />
+  </head>
+  <body class="welcome-shell">
+    <section class="start-screen" data-loading aria-label="OFMP">
+      <div class="welcome-slides" aria-hidden="true">
+        <img src="../assets/welcome/map-1.png" alt="" draggable="false" fetchpriority="high" />
+        <img src="../assets/welcome/map-2.png" alt="" draggable="false" fetchpriority="low" />
+        <img src="../assets/welcome/map-3.png" alt="" draggable="false" fetchpriority="low" />
+      </div>
+      <div class="welcome-mark">
+        <img class="welcome-emblem" src="../assets/welcome/emblem.svg" alt="" draggable="false" />
+        <div class="welcome-wordmark"><strong>OFMP</strong><span>Desktop</span><small data-welcome-version></small></div>
+      </div>
+      <p class="welcome-progress" role="status">正在启动…</p>
+    </section>
+    <script type="module" src="../src/planet/welcome-page.js"></script>
+  </body>
+</html>

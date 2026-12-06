@@ -1,0 +1,491 @@
+/* Shared chrome for ordinary form fields. Map text and translucent canvas
+   prompts keep their own geometry; these tokens are for application panels. */
+:root {
+  --ui-font-size: 12px;
+  --ui-heading-size: 13px;
+  --ui-note-size: 11px;
+  --ui-field-height: 32px;
+  --ui-field-bg: #192328;
+  --ui-field-border: #394b52;
+  --ui-field-text: #e7eef1;
+  --ui-space-xs: 4px;
+  --ui-space-sm: 8px;
+  --ui-space-md: 12px;
+  --ui-space-lg: 16px;
+}
+
+/* Match the project-name field: flat fill, one thin border, square corners. */
+body :is(header, .workspace aside, dialog, .advanced-panel, .layer-opacity-popup)
+  :is(input:not(.layer-index):not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']), select, textarea) {
+  border: 1px solid var(--ui-field-border);
+  border-radius: 0;
+  background: var(--ui-field-bg);
+  color: var(--ui-field-text);
+  box-shadow: none;
+  outline: none;
+  font-family: inherit;
+  font-size: var(--ui-font-size);
+  font-weight: 400;
+  line-height: 1.4;
+  padding: 6px 8px;
+  height: var(--ui-field-height);
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+body :is(header, .workspace aside, dialog, .advanced-panel, .layer-opacity-popup)
+  :is(input:not(.layer-index):not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']), select, textarea):focus {
+  border-color: #71b999;
+  box-shadow: none;
+}
+body :is(header, .workspace aside, dialog, .advanced-panel) textarea { height: auto; min-height: 64px; }
+.workspace aside label, .editor-dialog label, .advanced-panel label {
+  font-size: var(--ui-font-size);
+  line-height: 1.5;
+  margin: var(--ui-space-md) 0;
+}
+.workspace aside :is(label input, label select), .editor-dialog :is(label input, label select) { margin-top: var(--ui-space-sm); }
+.workspace aside :is(.smart-road-controls, .smart-editor, .road-controls) label {
+  gap: var(--ui-space-sm);
+  margin: var(--ui-space-md) 0;
+}
+.workspace aside :is(.smart-road-controls, .smart-editor, .road-controls) label > :is(input, select),
+.workspace aside label.inline > input, .workspace aside label.transform-link > input { margin-top: 0; }
+.workspace aside .transform-grid label { margin: 0; gap: var(--ui-space-sm); }
+.workspace aside .transform-grid label input { margin-top: 0; }
+/* Every numeric field with a unit, including opacity, uses this one shared
+   geometry.  Leave a clear gutter for the native spinner and place the unit
+   suffix before that gutter so it never sits underneath the arrows. */
+body .transform-field input {
+  width: 100%;
+  margin: 0;
+  padding: 6px 52px 6px 24px;
+  text-align: left;
+}
+body .transform-field > span { right: 30px; }
+/* Keep native number controls visible, but use the dark form palette so the
+   arrows remain readable instead of becoming a solid black block.  The
+   suffix still gets its own gutter; it must never sit under the spinner. */
+body :is(input[type='number']) {
+  color-scheme: dark;
+}
+body :is(input[type='number'])::-webkit-inner-spin-button,
+body :is(input[type='number'])::-webkit-outer-spin-button {
+  opacity: .9;
+  filter: none;
+  margin: 0;
+}
+.workspace aside :is(.field-help, .transform-note, .smart-editor > p) {
+  font-size: var(--ui-note-size);
+  line-height: 1.6;
+}
+/* Dialog fields are compact rows: the caption and its control stay aligned
+   even when the window is narrow, instead of stacking into a second layout. */
+.editor-dialog label:not(.inline):not(.checkbox-label) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 1fr);
+  align-items: center;
+  gap: var(--ui-space-md);
+  margin: var(--ui-space-sm) 0;
+}
+.editor-dialog label:not(.inline):not(.checkbox-label) > :is(input, select, textarea) {
+  margin-top: 0;
+}
+.editor-dialog label[hidden] {
+  display: none !important;
+}
+#exportDialog { width: min(620px, calc(100vw - 36px)); max-height: calc(100vh - 54px); overflow:auto; }
+#exportDialog .export-layer-heading { display:flex; gap:8px; align-items:center; margin:18px 0 8px; }
+#exportDialog .export-layer-heading h3 { flex:1; margin:0; }
+#exportDialog .export-layer-heading button { width:auto; min-width:54px; margin:0; padding:4px 10px; }
+#exportDialog .export-layers { max-height:290px; overflow:auto; border:1px solid var(--border,#3d5058); border-radius:6px; }
+#exportDialog .export-category + .export-category { border-top:1px solid var(--border,#3d5058); }
+#exportDialog .export-category > summary { display:flex; align-items:center; gap:10px; padding:7px 10px; cursor:pointer; }
+#exportDialog .export-category > summary::before { content:'›'; width:10px; flex:none; }
+#exportDialog .export-category[open] > summary::before { content:'⌄'; }
+#exportDialog label.export-check { display:flex; flex:1; align-items:center; gap:8px; min-width:0; margin:0; cursor:pointer; }
+#exportDialog label.export-check input { margin:0; width:15px; height:15px; flex:none; }
+#exportDialog label.export-check span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#exportDialog label.export-line-width { display:flex; flex:none; gap:8px; align-items:center; margin:0; font-size:12px; }
+#exportDialog label.export-line-width input { width:82px; min-width:0; margin:0; }
+#exportDialog .export-layer-list { padding:2px 12px 10px 32px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 12px; }
+#exportDialog .export-layer-row { display:flex; align-items:center; gap:12px; min-width:0; }
+#exportDialog:has([data-export-width]) .export-layer-list { grid-template-columns:1fr; }
+#exportDialog .export-note { font-size:12px; opacity:.8; margin:12px 0; }
+.workspace aside :is(h3, .section-heading), .advanced-panel h3 {
+  font-size: var(--ui-heading-size);
+  font-weight: 600;
+  line-height: 1.5;
+  margin: var(--ui-space-lg) 0 var(--ui-space-sm);
+}
+.workspace aside .smart-editor > h3:first-child { margin-top: 0; }
+.workspace aside .transform-grid { gap: var(--ui-space-md); }
+.workspace aside :is(.transform-actions, .button-row) { gap: var(--ui-space-sm); }
+.workspace aside :is(.transform-actions, .button-row) button {
+  font-size: var(--ui-font-size);
+  line-height: 1.4;
+  min-height: var(--ui-field-height);
+  padding: 6px 12px;
+  margin: 0;
+  border-radius: 3px;
+}
+.workspace aside .transform-actions button.primary {
+  background: #315f4c;
+  border-color: #528a6d;
+  color: #effff5;
+}
+
+/* Both levels of inspector tabs share these rules and form one compact stack. */
+.workspace aside :is(.property-tabs, .transform-tabs) {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 0;
+  border-radius: 0;
+}
+.workspace aside .transform-tabs { padding-top: var(--ui-space-xs); }
+.workspace aside :is(.property-tabs, .transform-tabs) button {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 29px;
+  margin: 0;
+  padding: 4px 10px 5px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: var(--studio-panel, #222a30);
+  color: var(--studio-muted);
+  font-size: var(--ui-font-size);
+  line-height: 1.4;
+  box-shadow: none;
+}
+.workspace aside :is(.property-tabs, .transform-tabs) button:hover { background: var(--studio-panel, #222a30); color: var(--ui-field-text); }
+.workspace aside :is(.property-tabs, .transform-tabs) button.active,
+.workspace aside :is(.property-tabs, .transform-tabs) button.active:hover { background: var(--studio-panel, #222a30); border-bottom-color: #57b68c; color: var(--ui-field-text); }
+.workspace aside .property-tab-badge {
+  flex: 0 0 auto;
+  align-self: center;
+  margin: 0 2px 0 auto;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--relation-color, #d67718);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.workspace aside .property-tab-pane {
+  margin-top: var(--ui-space-sm);
+  padding-top: 0;
+}
+.workspace > .inspector > #properties {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+.workspace > .inspector > #properties > .property-tabs { flex: 0 0 auto; }
+.workspace > .inspector > #properties > .property-tab-pane { flex: 0 0 auto; }
+.workspace > .inspector > #properties > .property-tab-pane.inspector-empty-pane:not([hidden]) {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: center;
+}
+.inspector-empty-hint {
+  margin: 0;
+  text-align: center;
+  color: var(--studio-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+/* Inspector tabs stay pinned to the inspector's top edge while its contents
+   scroll.  The opaque surface prevents fields from showing through the tabs. */
+.workspace > .inspector > #properties > .property-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--studio-panel, #202a30);
+}
+
+.paint-color-control {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 5px;
+  width: min(100%, 190px);
+  min-width: 0;
+  align-items: center;
+}
+.paint-color-control > input { min-width: 0; width: 100%; margin: 0; box-sizing: border-box; }
+.paint-color-control > input[type="color"] { width: 32px; height: 30px; padding: 2px; }
+.paint-color-control > .recent-colors { grid-column: 1 / -1; width: 180px; max-width: 100%; }
+.style-color-input { position: relative; }
+.style-color-input > .color-palette-popup {
+  display: none;
+  position: absolute;
+  top: 100%; left: 0;
+  z-index: 100;
+  width: 180px;
+  padding: 8px;
+  background: var(--studio-panel, #222a30);
+  border: 1px solid var(--studio-border, #364249);
+  border-radius: 6px;
+  box-shadow: 0 5px 15px #0004;
+}
+.style-color-input:focus-within > .color-palette-popup { display: grid; }
+.workspace > .inspector .recent-colors > button[data-recent-color],
+.editor-dialog .recent-colors > button[data-recent-color] {
+  display: block;
+  width: 14px;
+  min-width: 14px;
+  max-width: 14px;
+  height: 14px;
+  min-height: 14px;
+  padding: 0;
+  margin: 0;
+  border-radius: 2px;
+  background: var(--recent-color);
+}
+.workspace > .inspector :is(.button-row, .layer-property-actions, .transform-actions) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.workspace > .inspector :is(.button-row, .layer-property-actions, .transform-actions):has(> button:nth-of-type(3)) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.workspace > .inspector :is(.button-row, .layer-property-actions, .transform-actions):has(> button:nth-of-type(4)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.workspace > .inspector button:not([data-recent-color]):not(.name-generator-toggle):not(.engineering-candidate):not(.transform-icon-toggle):not([role="tab"]):not(.property-tabs button):not(.transform-tabs button) {
+  height: 32px;
+  min-height: 32px;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+.workspace aside .object-transform-panel { margin-top: 0; }
+.workspace aside .transform-tabs { padding-top: 0; }
+.workspace aside .transform-form { padding-top: 4px; }
+.workspace aside .property-tab-pane:has(> :is(.object-transform-panel, .reference-transform-panel)) { margin-top: 2px; }
+.workspace > .inspector :is(.button-row, .layer-property-actions, .transform-actions) > button {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  justify-content: center;
+}
+.workspace > .inspector :is(.property-tab-pane, .property-section, .smart-editor) > button:not(.engineering-candidate) {
+  display: block;
+  width: calc((100% - 8px) / 2);
+  margin-right: 0;
+  text-align: center;
+}
+
+/* A continuous land-outline preference needs its full slider width. */
+.workspace aside .fill-tool label.fill-building-fit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.fill-tool .fill-building-fit > input[type='range'],
+.fill-tool .fill-building-fit > small { grid-column: 1 / -1; width: 100%; min-width: 0; }
+.fill-tool .fill-building-fit > input[type='range'] { grid-column: 1 / -1; margin: 9px 0; }
+.fill-tool .fill-building-fit > small { font-size: var(--ui-note-size); line-height: 1.6; }
+.fill-tool .fill-building-fit > [data-fill-fit-value] { font-variant-numeric: tabular-nums; }
+/* Inspector controls use one stable column.  A percentage here made the
+   computed width depend on the label's grid track (and could collapse to the
+   88px minimum for long labels), so fill controls no longer lined up with the
+   other property panels when the sidebar was resized. */
+.workspace > .inspector { --inspector-field-width: 120px; }
+.inspector .property-tab-pane label:not(.fill-building-fit):not(.name-generator-field) { display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:10px; min-width:0; box-sizing:border-box; }
+.inspector .property-tab-pane label:not(.fill-building-fit):not(.name-generator-field):not(.standard-checkbox-row):not(.geometry-tool-form label) > input:not([type=checkbox]):not([type=range]),
+.inspector .property-tab-pane label:not(.fill-building-fit):not(.name-generator-field):not(.standard-checkbox-row):not(.geometry-tool-form label) > select {
+  flex:0 0 var(--inspector-field-width);
+  width:var(--inspector-field-width);
+  min-width:0;
+  max-width:var(--inspector-field-width);
+  margin:0;
+  box-sizing:border-box;
+}
+.workspace > .inspector .smart-editor label > span { flex:1 1 0; min-width:0; }
+.inspector .property-tab-pane .field-row { display:block; }
+.inspector .property-tab-pane .field-row > label { width:100%; }
+.inspector .inspector-card,.inspector .property-section { border:0; }
+.inspector .inspector-card > summary { cursor:pointer; }
+.inspector .object-parent-list {
+  display:flex; flex-direction:column; gap:2px; margin:0; padding:0; list-style:none;
+}
+.inspector .object-parent-list li {
+  display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0;
+}
+.inspector .object-parent-list .relation-row-pill {
+  flex:0 0 auto; padding:0 7px; border:1px solid var(--relation-color, #6b7280);
+  border-radius:999px; background:transparent; color:var(--relation-color, #6b7280);
+  font-size:11px; line-height:1.5; white-space:nowrap;
+}
+.inspector .object-parent-list .object-parent-name {
+  flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.inspector .object-parent-list button {
+  flex:0 0 auto; width:auto; min-width:22px; padding:0 6px;
+}
+.inspector .object-member-list {
+  display:flex; flex-direction:column; gap:2px; margin:0; padding:0; list-style:none;
+}
+.inspector .object-member-list li {
+  display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0;
+}
+.inspector .object-member-list .relation-row-pill {
+  flex:0 0 auto; padding:0 7px; border:1px solid var(--relation-color, #6b7280);
+  border-radius:999px; background:transparent; color:var(--relation-color, #6b7280);
+  font-size:11px; line-height:1.5; white-space:nowrap;
+}
+.inspector .object-member-list .object-member-name {
+  flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.inspector .object-member-list button {
+  flex:0 0 auto; width:auto; min-width:22px; padding:0 6px;
+}
+.inspector .add-to-relation { margin-top:12px; }
+.inspector .add-to-relation > button { display:block; width:100%; }
+.inspector .fill-tool,.inspector .fill-tool .fill-advanced,.inspector .fill-tool .fill-boundaries { border:0; padding-top:0; margin-top:0; }
+.object-search-overlay:not([hidden]) { display:grid; grid-template-columns:auto minmax(0,1fr) auto; }
+.object-search-overlay > input { width:100%; }
+.object-search-overlay .object-search-results,.object-search-overlay .object-search-pages { grid-column:1 / -1; width:100%; }
+.object-search-overlay .object-search-results { display:grid; gap:4px; max-height:55vh; overflow:auto; }
+.object-search-overlay .object-search-result { height:auto; min-height:34px; padding:7px 8px; }
+.object-search-result { width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; text-align:left; }
+.object-search-result[aria-selected=true] { background:#367b60; color:white; }
+.object-search-result span { font-size:.9em; opacity:.8; }
+.object-search-pages { display:flex; align-items:center; gap:8px; }
+body .layer-picker .picker-row { border-bottom:0; backdrop-filter:none; -webkit-backdrop-filter:none; flex-shrink:0; }
+body .layer-picker { background:rgba(25,42,52,.55); backdrop-filter:blur(20px) saturate(125%); -webkit-backdrop-filter:blur(20px) saturate(125%); gap:0; }
+body .layer-picker .picker-row { background:rgba(24,42,52,.25); }
+body .layer-picker .picker-row.alternate { background:rgba(72,98,110,.3); }
+body .layer-picker .picker-row.current { background:rgba(57,111,93,.78); }
+.inspector .property-tab-pane .name-generator-field { display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:10px; }
+.inspector .property-tab-pane .name-generator-input-wrap {
+  flex:0 0 var(--inspector-field-width);
+  width:var(--inspector-field-width);
+  max-width:var(--inspector-field-width);
+  box-sizing:border-box;
+}
+.inspector .fill-tool .fill-building-fit { display:flex; flex-direction:row; align-items:center; justify-content:space-between; }
+.inspector .fill-tool label.fill-row-slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 10px;
+}
+.inspector .fill-tool label.fill-row-slider > input[type='range'] { margin: 4px 0 8px; }
+.fill-row-slider [data-fill-row-value] { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fill-fit-controls { display:flex; align-items:center; gap:8px; width:54%; }
+.fill-fit-controls input { width:100%; min-width:0; }
+button[data-action=visible] .ui-icon, button[data-atlas-visible] .ui-icon { width:13px; height:13px; }
+.workspace .railway-options { flex-wrap: wrap; }
+.workspace .railway-options button:disabled { opacity: .42; cursor: default; }
+
+/* The tool surface can receive keyboard commands as soon as it opens. */
+.geometry-tool-form:focus { outline: none; }
+.workspace aside .geometry-tool-form > h3 { margin: 0 0 var(--ui-space-md); }
+.geometry-tool-form :is(form, .geometry-tool-fields, .railway-editor, .geometry-tool-feedback) {
+  display: grid;
+  gap: var(--ui-space-sm);
+  min-width: 0;
+}
+.workspace > .inspector .property-tab-pane .geometry-tool-form label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+  align-items: center;
+  gap: var(--ui-space-sm);
+  min-height: var(--ui-field-height);
+  margin: 0;
+}
+.workspace > .inspector .property-tab-pane .geometry-tool-form label.standard-checkbox-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.workspace > .inspector .property-tab-pane .geometry-tool-form label > :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+.workspace > .inspector .property-tab-pane .geometry-tool-form label > input[type='checkbox'] {
+  width: auto;
+  justify-self: end;
+}
+.workspace > .inspector .property-tab-pane .geometry-tool-form label.deviation-slider {
+  min-height: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.geometry-tool-form .deviation-slider > input { grid-column: 1 / -1; }
+.inspector .auto-simplify-divider {
+  width: 100%;
+  margin: var(--ui-space-xs) 0;
+  border: 0;
+  border-top: 1px solid var(--ui-field-border, #3c4e54);
+}
+.geometry-tool-form :is(.geometry-tool-status, .form-error) { margin: 0; padding: 0; line-height: 1.5; }
+.geometry-tool-status { color: var(--ui-field-text); }
+.geometry-tool-form :is([hidden], .form-error:empty, .geometry-tool-feedback:not(:has(p:not(:empty):not([hidden])))) { display: none !important; }
+.workspace > .inspector .geometry-tool-form .button-row { margin: var(--ui-space-xs) 0 0; }
+
+/* Transform fields keep their labels above the controls. */
+.inspector .property-tab-pane :is(.object-transform-panel,.reference-transform-panel) .transform-grid > label { display:flex; flex-direction:column; align-items:stretch; justify-content:start; gap:8px; }
+.inspector .property-tab-pane :is(.object-transform-panel,.reference-transform-panel) .transform-grid > label > .transform-field { width:100%; }
+
+/* One compact rhythm and one control column across all fill parameters. */
+.workspace > .inspector .fill-tool { display:flex; flex-direction:column; gap:8px; width:100%; box-sizing:border-box; margin:0; --fill-control-width:var(--inspector-field-width); }
+.workspace > .inspector .fill-tool :is(.fill-boundaries,.fill-advanced) { display:flex; flex-direction:column; gap:8px; margin:0; padding:0; border:0; }
+.workspace > .inspector .fill-tool .field-row { display:contents; }
+.workspace > .inspector .property-tab-pane .fill-tool label { display:grid; grid-template-columns:minmax(0,1fr) var(--fill-control-width); align-items:center; gap:10px; min-height:32px; margin:0; line-height:1.45; }
+.workspace > .inspector .fill-tool label > :is(input:not([type=checkbox]),select,.fill-fit-controls) { width:100%; min-width:0; max-width:100%; margin:0; box-sizing:border-box; }
+.workspace > .inspector .fill-tool label > input[type=checkbox] { justify-self:end; margin:0; }
+.workspace > .inspector .property-tab-pane .fill-tool > label:has(> select) { grid-template-columns:minmax(0,1fr) var(--fill-control-width); }
+.workspace > .inspector .fill-tool .fill-advanced input[type=number] { width:100%; min-width:0; height:32px; }
+.workspace > .inspector .fill-tool :is(.button-row,.fill-subtabs,[data-fill-status]) { margin:0; }
+.workspace > .inspector .fill-tool .button-row:has(> [data-fill-draw][hidden]) { display:none; }
+.workspace > .inspector .fill-tool .fill-fit-controls { display:flex; align-items:center; gap:6px; }
+.workspace > .inspector .fill-tool .fill-fit-controls input { flex:1 1 0; width:0; min-width:0; }
+.workspace > .inspector .fill-tool label.fill-building-fit > span:first-child { align-self:center; }
+.workspace > .inspector .fill-tool .fill-fit-controls { min-height:32px; }
+.workspace > .inspector .fill-tool .fill-fit-controls input[type=range] { height:12px; margin:0; padding:0; }
+.workspace > .inspector .fill-tool [data-fill-fit-value] { flex:0 0 3em; text-align:right; }
+
+.restyling-layer .layer-picker.fixed-restyle { pointer-events:auto; display:flex; gap:8px; padding:8px; }
+.layer-picker-categories {display:flex;flex-direction:column; min-width:90px; max-height:70vh;overflow:auto;}
+.layer-picker-categories button {padding:9px;text-align:left;}
+.layer-picker-layers {min-width:240px;}
+
+.railway-side-options{display:flex;gap:8px;margin:12px 0 18px;}
+.railway-side-options button{width:46px;height:42px;display:flex;align-items:center;justify-content:center;padding:4px;}
+.railway-side-options button[aria-pressed=true]{border-color:#6fc49d;background:#31564a;}
+.railway-layout > label > input,.railway-layout > label > select{max-width:130px;}
+#parallelPathDialog > .railway-layout { padding: 0 16px 16px; }
+.railway-platform > label { margin:0 0 10px; gap:10px; }
+.inspector :is(.railway-layout,.railway-platform) > label.standard-checkbox-row > input { width:auto; margin:0; }
+.platform-mode-controls,.platform-shape-controls { display:flex; gap:8px; margin-bottom:12px; }
+.platform-mode-controls button,.platform-shape-controls button { width:48px; height:40px; padding:5px; display:grid; place-items:center; }
+.railway-platform button[aria-pressed=true] { border-color:#6fc49d; background:#31564a; }
+.platform-lock-actions { display:flex; gap:8px; margin-top:14px; }
+.platform-lock-actions button { display:flex; align-items:center; justify-content:center; gap:6px; flex:1; padding:8px 5px; }
+.platform-lock-actions .ui-icon { width:18px; height:18px; }
+.railway-platform > #platformDraw { width:100%; margin-top:6px; }
+.railway-platform [data-platform-status] { font-size:var(--ui-note-size); color:var(--muted); line-height:1.5; }
+
+.restyling-layer .layer-picker.fixed-restyle{flex-direction:row;width:auto;max-width:calc(100vw - 32px);align-items:stretch;}
+.layer-picker-categories{flex:0 0 96px;width:96px;min-width:96px;max-height:70vh;border-right:1px solid #536871;padding-right:8px;}
+.layer-picker-categories button{width:100%;border:0;border-radius:0;background:transparent;color:inherit;min-height:36px;padding:9px 10px;}
+.layer-picker-categories button.current{background:#426659;}
+.layer-picker-layers{flex:1 0 240px;width:240px;max-width:calc(100vw - 156px);overflow:hidden;}
+.layer-picker-row:disabled,.layer-picker .picker-row:disabled{opacity:.4;cursor:default;}
+.restyling-layer .layer-picker-categories{color:#e0eaed;}.restyling-layer .layer-picker-categories button.current{color:#ffffff;}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>地名造境 · 架空地名生成器</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data/cn-admin.js"></script>
+  <script defer src="data/cn-town.js"></script>
+  <script defer src="data/cn-urban.js"></script>
+  <script defer src="data/jp-admin.js"></script>
+  <script defer src="data/jp-town.js"></script>
+  <script defer src="data/jp-urban.js"></script>
+  <script defer src="data/blacklist.js"></script>
+  <script defer src="data/latin-english.js"></script>
+  <script defer src="data/latin-french.js"></script>
+  <script defer src="data/latin-spanish-portuguese.js"></script>
+  <script defer src="data/latin-italian.js"></script>
+  <script defer src="data/latin-germanic-nordic.js"></script>
+  <script defer src="data/slavic-cyrillic.js"></script>
+  <script defer src="js/random.js"></script>
+  <script defer src="js/scorer.js"></script>
+  <script defer src="js/generator.js"></script>
+  <script defer src="js/latin-generator.js"></script>
+  <script defer src="js/app.js"></script>
+  <script type="module" src="js/i18n.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="地名造境首页">
+        <span class="brand-mark" aria-hidden="true">地</span>
+        <span class="brand-copy"><strong>地名造境</strong><small>FICTIONAL TOPONYMS</small></span>
+      </a>
+      <div class="offline-badge"><span class="status-dot"></span>离线可用</div>
+    </header>
+
+    <section class="intro" id="top">
+      <p class="eyebrow"><span>FIELD NOTES 01</span><span class="eyebrow-line"></span>跨语言地名构词实验</p>
+      <h1>为不存在的地方，<br><em>找到一个像真的名字。</em></h1>
+      <p class="intro-copy">从中日真实地名学习汉字位置规律，从五种拉丁字母风格与一种斯拉夫西里尔字母风格学习拼写结构，再组合出新的地图地名。</p>
+    </section>
+
+    <section class="workbench" aria-label="地名生成器">
+      <aside class="control-panel">
+        <div class="panel-heading">
+          <span class="step-number">01</span>
+          <div><h2>设定采样范围</h2><p>选好词库，再开始造境。</p></div>
+        </div>
+
+        <form id="generator-form">
+          <label class="field-label" for="country">语言风格</label>
+          <div class="select-wrap country-wrap">
+            <span class="field-symbol" id="country-symbol" aria-hidden="true">中</span>
+            <select id="country" name="country">
+              <optgroup label="汉字地名">
+                <option value="CN">中国 · 简体中文</option>
+                <option value="JP">日本 · 日语汉字</option>
+              </optgroup>
+              <optgroup label="European and Slavic-script styles">
+                <option value="EN">English · 英语</option>
+                <option value="FR">French · 法语</option>
+                <option value="ESPT">Spanish–Portuguese · 西葡语</option>
+                <option value="IT">Italian · 意大利语</option>
+                <option value="GERN">Germanic–Nordic · 日耳曼与北欧</option>
+                <option value="SLAV">Slavic–Cyrillic · 西里尔字母斯拉夫语</option>
+              </optgroup>
+            </select>
+            <span class="chevron" aria-hidden="true"></span>
+          </div>
+
+          <label class="field-label" id="category-label" for="category">地名类型</label>
+          <div class="select-wrap" id="category-wrap">
+            <select id="category" name="category">
+              <option value="admin">县级以上 · 城市与区县</option>
+              <option value="town">村镇 · 小型聚落</option>
+              <option value="urban">城区社区 · 街道地名</option>
+            </select>
+            <span class="chevron" aria-hidden="true"></span>
+          </div>
+
+          <div class="field-row">
+            <div>
+              <label class="field-label" for="count">生成数量</label>
+              <div class="input-suffix"><input id="count" name="count" type="number" min="1" max="1000" value="100"><span>个</span></div>
+            </div>
+            <div>
+              <label class="field-label" for="seed">随机种子</label>
+              <input class="seed-input" id="seed" name="seed" type="text" inputmode="text" placeholder="留空则每次不同" autocomplete="off">
+            </div>
+          </div>
+
+          <button class="primary-button" type="submit"><span>生成地名</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+          <button class="seed-button" id="random-seed" type="button"><span aria-hidden="true">⤨</span> 掷一个新种子</button>
+        </form>
+
+        <div class="method-note">
+          <span class="note-icon" aria-hidden="true">✳</span>
+          <p id="method-copy">只取 <b>1–2 字前缀</b>与<b>1 字后缀</b>。每次组合后都会与现实地名黑名单核对。</p>
+        </div>
+        <div class="data-note" id="data-note"><span class="mini-check">✓</span>六组汉字词库 · GeoNames CC BY 4.0</div>
+      </aside>
+
+      <section class="results-panel" aria-live="polite" aria-busy="false">
+        <div class="results-head">
+          <div>
+            <div class="results-kicker"><span class="step-number">02</span><span id="result-context">中国 · 县级以上</span></div>
+            <h2>这批地名 <span class="result-count" id="result-count">20</span></h2>
+          </div>
+          <button class="copy-all" id="copy-all" type="button" disabled><span class="copy-icon" aria-hidden="true">▣</span>复制全部</button>
+        </div>
+
+        <div class="name-grid" id="name-grid"></div>
+        <div class="results-foot">
+          <span><i class="tiny-star">✳</i> 点击任意名字即可复制</span>
+          <span id="seed-readout">随机生成</span>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <footer class="page-footer">
+      <span>REAL PLACES IN. NEW PLACES OUT.</span>
+      <a href="README.md">数据来源与使用说明 <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+</body>
+</html>

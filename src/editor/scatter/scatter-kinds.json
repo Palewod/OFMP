@@ -1,0 +1,489 @@
+{
+  "version": 1,
+  "types": [
+    {
+      "id": "bicycle_parking",
+      "name": "自行车停车场",
+      "osm": {
+        "amenity": "bicycle_parking"
+      },
+      "hosted": true,
+      "outdoor": true,
+      "observations": 487,
+      "sites": 6
+    },
+    {
+      "id": "bicycle_rental",
+      "name": "自行车租赁",
+      "osm": {
+        "amenity": "bicycle_rental"
+      },
+      "hosted": true,
+      "outdoor": true,
+      "observations": 45,
+      "sites": 5
+    },
+    {
+      "id": "clinic",
+      "name": "诊所",
+      "osm": {
+        "amenity": "clinic"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 7,
+      "sites": 4
+    },
+    {
+      "id": "doctors",
+      "name": "医生诊所",
+      "osm": {
+        "amenity": "doctors"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 12,
+      "sites": 4
+    },
+    {
+      "id": "dentist",
+      "name": "牙医诊所",
+      "osm": {
+        "amenity": "dentist"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 11,
+      "sites": 4
+    },
+    {
+      "id": "pharmacy",
+      "name": "药房",
+      "osm": {
+        "amenity": "pharmacy"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 26,
+      "sites": 6
+    },
+    {
+      "id": "social_facility",
+      "name": "社会服务设施",
+      "osm": {
+        "amenity": "social_facility"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 5,
+      "sites": 4
+    },
+    {
+      "id": "police",
+      "name": "警察局",
+      "osm": {
+        "amenity": "police"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 9,
+      "sites": 2
+    },
+    {
+      "id": "community_centre",
+      "name": "社区中心",
+      "osm": {
+        "amenity": "community_centre"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 6,
+      "sites": 5
+    },
+    {
+      "id": "library",
+      "name": "图书馆",
+      "osm": {
+        "amenity": "library"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 11,
+      "sites": 6
+    },
+    {
+      "id": "post_office",
+      "name": "邮局",
+      "osm": {
+        "amenity": "post_office"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 11,
+      "sites": 5
+    },
+    {
+      "id": "post_box",
+      "name": "邮筒",
+      "osm": {
+        "amenity": "post_box"
+      },
+      "hosted": true,
+      "outdoor": true,
+      "observations": 78,
+      "sites": 6
+    },
+    {
+      "id": "bank",
+      "name": "银行",
+      "osm": {
+        "amenity": "bank"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 58,
+      "sites": 6
+    },
+    {
+      "id": "atm",
+      "name": "自动取款机",
+      "osm": {
+        "amenity": "atm"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 48,
+      "sites": 6
+    },
+    {
+      "id": "drinking_water",
+      "name": "饮用水",
+      "osm": {
+        "amenity": "drinking_water"
+      },
+      "hosted": true,
+      "outdoor": true,
+      "observations": 62,
+      "sites": 5
+    },
+    {
+      "id": "toilets",
+      "name": "公共厕所",
+      "osm": {
+        "amenity": "toilets"
+      },
+      "hosted": true,
+      "outdoor": true,
+      "observations": 101,
+      "sites": 6
+    },
+    {
+      "id": "telephone",
+      "name": "公用电话",
+      "osm": {
+        "amenity": "telephone"
+      },
+      "hosted": true,
+      "outdoor": true,
+      "observations": 39,
+      "sites": 4
+    },
+    {
+      "id": "recycling",
+      "name": "回收点",
+      "osm": {
+        "amenity": "recycling"
+      },
+      "hosted": true,
+      "outdoor": true,
+      "observations": 22,
+      "sites": 5
+    },
+    {
+      "id": "waste_disposal",
+      "name": "垃圾处理点",
+      "osm": {
+        "amenity": "waste_disposal"
+      },
+      "hosted": false,
+      "outdoor": true,
+      "observations": 5,
+      "sites": 4
+    },
+    {
+      "id": "fountain",
+      "name": "喷泉",
+      "osm": {
+        "amenity": "fountain"
+      },
+      "hosted": false,
+      "outdoor": true,
+      "observations": 60,
+      "sites": 6
+    },
+    {
+      "id": "vending_machine",
+      "name": "自动售货机",
+      "osm": {
+        "amenity": "vending_machine"
+      },
+      "hosted": true,
+      "outdoor": true,
+      "observations": 75,
+      "sites": 5
+    },
+    {
+      "id": "restaurant",
+      "name": "餐厅",
+      "osm": {
+        "amenity": "restaurant"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 623,
+      "sites": 6
+    },
+    {
+      "id": "cafe",
+      "name": "咖啡馆",
+      "osm": {
+        "amenity": "cafe"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 346,
+      "sites": 6
+    },
+    {
+      "id": "fast_food",
+      "name": "快餐店",
+      "osm": {
+        "amenity": "fast_food"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 157,
+      "sites": 6
+    },
+    {
+      "id": "food_court",
+      "name": "美食广场",
+      "osm": {
+        "amenity": "food_court"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 3,
+      "sites": 2
+    },
+    {
+      "id": "bakery",
+      "name": "面包店",
+      "osm": {
+        "shop": "bakery"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 40,
+      "sites": 6
+    },
+    {
+      "id": "ice_cream",
+      "name": "冰淇淋店",
+      "osm": {
+        "amenity": "ice_cream"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 19,
+      "sites": 6
+    },
+    {
+      "id": "bar",
+      "name": "酒吧",
+      "osm": {
+        "amenity": "bar"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 52,
+      "sites": 6
+    },
+    {
+      "id": "pub",
+      "name": "酒馆",
+      "osm": {
+        "amenity": "pub"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 28,
+      "sites": 6
+    },
+    {
+      "id": "mall",
+      "name": "购物中心",
+      "osm": {
+        "shop": "mall"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 20,
+      "sites": 5
+    },
+    {
+      "id": "department_store",
+      "name": "百货商店",
+      "osm": {
+        "shop": "department_store"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 8,
+      "sites": 5
+    },
+    {
+      "id": "supermarket",
+      "name": "超市",
+      "osm": {
+        "shop": "supermarket"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 17,
+      "sites": 5
+    },
+    {
+      "id": "convenience",
+      "name": "便利店",
+      "osm": {
+        "shop": "convenience"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 65,
+      "sites": 5
+    },
+    {
+      "id": "clothes",
+      "name": "服装店",
+      "osm": {
+        "shop": "clothes"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 433,
+      "sites": 6
+    },
+    {
+      "id": "hairdresser",
+      "name": "理发店",
+      "osm": {
+        "shop": "hairdresser"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 60,
+      "sites": 6
+    },
+    {
+      "id": "books",
+      "name": "书店",
+      "osm": {
+        "shop": "books"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 38,
+      "sites": 6
+    },
+    {
+      "id": "bicycle",
+      "name": "自行车店",
+      "osm": {
+        "shop": "bicycle"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 9,
+      "sites": 6
+    },
+    {
+      "id": "hardware",
+      "name": "五金店",
+      "osm": {
+        "shop": "hardware"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 6,
+      "sites": 4
+    },
+    {
+      "id": "hotel",
+      "name": "酒店",
+      "osm": {
+        "tourism": "hotel"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 124,
+      "sites": 6
+    },
+    {
+      "id": "museum",
+      "name": "博物馆",
+      "osm": {
+        "tourism": "museum"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 34,
+      "sites": 6
+    },
+    {
+      "id": "arts_centre",
+      "name": "艺术中心",
+      "osm": {
+        "amenity": "arts_centre"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 7,
+      "sites": 4
+    },
+    {
+      "id": "cinema",
+      "name": "电影院",
+      "osm": {
+        "amenity": "cinema"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 11,
+      "sites": 3
+    },
+    {
+      "id": "theatre",
+      "name": "剧院",
+      "osm": {
+        "amenity": "theatre"
+      },
+      "hosted": true,
+      "outdoor": false,
+      "observations": 33,
+      "sites": 6
+    },
+    {
+      "id": "tree",
+      "name": "树木",
+      "osm": {
+        "natural": "tree"
+      },
+      "hosted": false,
+      "outdoor": true,
+      "observations": 6306,
+      "sites": 6
+    }
+  ]
+}

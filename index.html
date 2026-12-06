@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' data: blob:; object-src 'none'; base-uri 'none'"
+    />
+    <title>OFMP · Open Fictional Map Pointer</title>
+    <link rel="stylesheet" href="src/styles/style.css" />
+    <link rel="stylesheet" href="src/styles/advanced.css" />
+    <link rel="stylesheet" href="src/styles/smart-roads.css" />
+    <link rel="stylesheet" href="src/editor/ui/editor.css" />
+    <link rel="stylesheet" href="src/editor/ui/name-generator.css" />
+    <link rel="stylesheet" href="src/editor/ui/name-library.css" />
+    <link rel="stylesheet" href="src/styles/reference-transform.css" />
+    <link rel="stylesheet" href="src/styles/selection-tools.css" />
+    <link rel="stylesheet" href="src/styles/tool-toolbar.css" />
+    <link rel="stylesheet" href="src/styles/welcome.css" />
+    <link rel="stylesheet" href="src/styles/android.css" />
+    <script src="src/android-host.js"></script>
+  </head>
+  <body class="welcome-open">
+    <section class="start-screen" data-loading aria-label="OFMP"></section>
+    <template id="desktopStartup">
+      <div class="welcome-slides" aria-hidden="true">
+        <img src="assets/welcome/map-1.png" alt="" draggable="false" fetchpriority="high" />
+        <img src="assets/welcome/map-2.png" alt="" draggable="false" fetchpriority="low" />
+        <img src="assets/welcome/map-3.png" alt="" draggable="false" fetchpriority="low" />
+      </div>
+      <div class="welcome-mark">
+        <img class="welcome-emblem" src="assets/welcome/emblem.svg" alt="" draggable="false" />
+        <div class="welcome-wordmark"><strong>OFMP</strong><span>Desktop</span><small>1.0</small></div>
+      </div>
+      <p class="welcome-progress" role="status">正在启动…</p>
+    </template>
+    <script src="src/startup-screen.js"></script>
+    <header>
+      <div class="brand"><img src="assets/ofmp.svg" alt="OFMP" draggable="false" /></div>
+      <input id="projectName" type="hidden" aria-label="项目名称" />
+      <span id="saveState" hidden></span>
+    </header>
+    <div hidden aria-hidden="true">
+      <button id="new" type="button"></button>
+      <button id="open" type="button"></button>
+      <button id="save" type="button"></button>
+      <button id="saveAs" type="button"></button>
+      <button id="export" type="button"></button>
+    </div>
+    <div class="workspace">
+      <aside class="layers">
+        <div class="panel-title"><span class="panel-title-name">地图内容</span><span id="count"></span></div>
+        <div class="layer-actions"><button id="import">＋ 导入</button></div>
+        <div id="layerList"></div>
+        <div id="referenceList"></div>
+        <div class="aside-footer"><span class="dot"></span><span class="offline-label">离线工作空间</span><span class="unit-label">单位 · 米</span></div>
+      </aside>
+      <main>
+        <div class="canvas-bar">
+          <div id="tools">
+            <button data-tool="select" title="选择对象与节点，拖动进行编辑">↖ <span>选择</span></button
+            ><button data-tool="draw" title="在当前图层点击绘制，按住拖动可手绘线或面">⌁ <span>绘制</span></button><i></i>
+            <button data-tool="insert" title="点击插入节点，优先使用选中路径">插入节点</button>
+            <button id="joinPaths" title="将所选线路的端点合并连接">连接</button><button id="breakPaths" title="在选中节点处拆开线路">断开</button
+            ><i></i> <button data-road-tool="road-join" title="将所选单向支路平滑接入目标路径">接入</button
+            ><button data-road-tool="road-connector" title="为所选单向路径生成渠化道">渠化</button
+            ><button data-road-tool="road-roundabout" title="绘制环岛并连接周边道路">环岛</button
+            ><button id="engineeringTool" title="使用参考线和缓和曲线构建道路或铁路">工程</button
+            ><button id="parallelRailwayTool" data-railway-tool="double" title="为路径生成等距复线" aria-pressed="false">复线</button><button id="turnoutRailwayTool" data-railway-tool="turnout" title="在相邻股道之间生成道岔" aria-pressed="false">道岔</button
+            ><button id="platformRailwayTool" data-railway-tool="platform" title="沿铁路绘制站台并调整站场线间距" aria-pressed="false">站台</button><button id="fillTool" title="填充街区用地或生成建筑" aria-pressed="false">填充</button
+            ><button id="orthogonalTool" title="沿首段方向及其垂线正交绘制" aria-pressed="false">正交</button
+            ><button id="measureTool" title="测量路径长度、分段距离与封闭区域面积">测量</button>
+          </div>
+          <div>
+            <button id="undo" title="撤销上一步修改">↶</button><button id="redo" title="恢复已撤销的修改">↷</button
+            ><button id="fit" title="缩放并居中显示整个画布">适合画布</button>
+          </div>
+        </div>
+        <div id="engineeringOptions" class="engineering-options" hidden>
+          <span id="engineeringPhase">编辑参考元素</span>
+          <button type="button" data-engineering-guide="line" title="以两个端点绘制参考线段">线段</button>
+          <button type="button" data-engineering-guide="circle" title="按所选画法绘制参考圆">圆</button>
+          <select id="engineeringCircleMode" aria-label="圆画法" hidden>
+            <option value="center-radius">圆心、半径</option>
+            <option value="three-point">三点定圆</option>
+          </select>
+          <button type="button" data-engineering-guide="arc" title="按所选画法绘制参考圆弧">圆弧</button>
+          <select id="engineeringArcMode" aria-label="圆弧画法" hidden>
+            <option value="center-start-end">圆心、起点、端点</option>
+            <option value="start-center-end">起点、圆心、端点</option>
+            <option value="start-end-radius">起点、端点、半径</option>
+          </select>
+          <button type="button" data-engineering-guide="trim" title="以相交参考线为边界裁去多余部分">修剪</button>
+          <button type="button" data-engineering-guide="box" title="用矩形区域选择参考元素">框选</button>
+          <span id="engineeringStatus" class="engineering-status" role="status" hidden></span>
+          <div class="engineering-actions">
+            <button type="button" data-engineering-guide="quick" title="逐点绘制直线、圆弧和缓和曲线">快捷绘制</button>
+            <button type="button" data-engineering-guide="spiral" title="在两个参考元素之间生成平滑过渡曲线">缓和曲线</button>
+            <button type="button" data-engineering-guide="path" class="primary" title="将所选连续参考元素生成为道路或铁路">生成路径</button>
+            <button type="button" id="engineeringCancel" title="结束参考元素编辑，返回普通绘图">退出工程</button>
+          </div>
+        </div>
+        <div id="viewport">
+          <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="地图编辑画布">
+            <g id="mapCamera">
+              <rect id="cameraInput" fill="none" pointer-events="visible" visibility="hidden"></rect>
+              <g id="sceneUnderlay" pointer-events="none"></g>
+              <g id="mapBackground"></g>
+              <g id="referenceScene"></g>
+              <g id="scene"></g>
+              <g id="overlay"></g>
+              <g id="engineeringOverlay" pointer-events="none"></g>
+              <circle id="engineeringSnap" fill="none" stroke="#d88b28" visibility="hidden" pointer-events="none"/>
+            </g>
+          </svg>
+          <div id="mapLabelEditorWrap" class="map-label-editor-wrap" hidden>
+            <textarea id="mapLabelEditor" class="map-label-editor" hidden aria-label="地名文字" autocomplete="off" rows="1"></textarea>
+            <button id="mapLabelGeneratorToggle" class="name-generator-toggle" type="button" data-name-generator-toggle data-name-generator-target="mapLabelEditor" aria-label="打开地名生成器" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 14.8 9.2 22.5 12 14.8 14.8 12 22.5 9.2 14.8 1.5 12 9.2 9.2Z"/></svg></button>
+          </div>
+          <label id="structureLevelPrompt" class="structure-level-prompt" hidden>高度层级<output aria-label="高度层级"></output></label>
+          <div class="map-caption"><span>MAP STUDIO</span><strong id="caption"></strong></div>
+          <div class="canvas-help" id="hint"></div>
+          <div class="zoom">
+            <button id="zoomOut">−</button><span id="zoomLabel"></span><button id="zoomIn">＋</button>
+          </div>
+          <div class="scale">
+            <div id="scaleLine"></div>
+            <span id="scaleText"></span>
+          </div>
+        </div>
+        <footer><span id="status">就绪</span><span id="position">X 0 m · Y 0 m</span></footer>
+      </main>
+      <aside class="inspector">
+        <!-- Internal regression hook; the selection count is no longer rendered
+             as a panel heading. -->
+        <span id="selectionBadge" hidden aria-hidden="true"></span>
+        <div id="properties"></div>
+        <div class="document-settings">
+          <div class="panel-title">画布设置</div>
+          <label>宽度 / 米<input id="mapWidth" type="number" min="1" /></label
+          ><label>高度 / 米<input id="mapHeight" type="number" min="1" /></label><button id="resize">应用尺寸</button
+          ><label class="inline"><input type="checkbox" id="snap" checked /> 吸附节点</label
+          ><label class="inline"><input type="checkbox" id="grid" />显示网格</label>
+        </div>
+      </aside>
+    </div>
+    <input id="fileOpen" type="file" accept=".ofmp,.json,.osm" hidden /><input
+      id="fileOsm"
+      type="file"
+      accept=".osm"
+      hidden
+    /><input
+      id="fileImport"
+      type="file"
+      accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg,.tif,.tiff,.pdf,application/pdf"
+      hidden
+    />
+    <dialog id="importDialog">
+      <div class="dialog-heading">
+        <h2>导入素材</h2>
+        <button data-close="importDialog">×</button>
+      </div>
+      <p id="importName"></p>
+      <div id="importUnits" class="field-row">
+        <label
+          >1<select id="sourceUnit">
+            <option>px</option>
+            <option>mm</option>
+            <option>cm</option>
+            <option>in</option>
+            <option>pt</option>
+          </select></label
+        ><label>对应<input id="importScale" type="number" min="0.000000001" step="any" value="1" /></label
+        ><label
+          >单位<select id="worldUnit">
+            <option>m</option>
+            <option>km</option>
+            <option>ft</option>
+            <option>mi</option>
+          </select></label
+        >
+      </div>
+      <p id="geoImportInfo" hidden>已从 GeoTIFF 读取地理比例。</p>
+      <label id="importPlacementRow">放置位置<select id="importPlacement"><option value="origin">画布左上角</option><option value="view">当前画面中央</option></select></label>
+      <div id="pdfImportOptions" hidden>
+        <label>PDF 页面<select id="pdfImportPage"></select></label>
+        <p>所选页面作为锁定底图导入。</p>
+      </div>
+      <p id="svgOptions" hidden>导入后可直接选择 SVG 线条，复制、剪切或转移到地图图层。</p>
+      <button id="confirmImport" class="primary">导入地图</button>
+    </dialog>
+    <dialog id="exportDialog" class="editor-dialog export-dialog">
+      <div class="dialog-heading">
+        <h2>导出地图</h2>
+        <button data-close="exportDialog">×</button>
+      </div>
+      <div class="export-dialog-fields"><label
+        >格式<select id="exportFormat">
+          <option value="svg">SVG 矢量图</option>
+          <option value="png">PNG 位图</option>
+          <option value="jpeg">JPG 位图</option>
+          <option value="webp">WebP 位图</option>
+          <option value="pdf">PDF 文档</option>
+          <option value="tiff">TIFF 位图</option>
+          <option value="osm">OSM 数据 (.osm)</option>
+        </select></label
+      ><label>地图形式<select id="exportMapMode"><option value="normal">普通地图</option><option value="line">线描地图</option></select></label>
+      <label>显示级别 / z<input id="exportZoom" type="number" min="0" max="24" step="0.1" value="16" /></label>
+      <label>输出宽度 / 像素<input id="exportWidth" type="number" value="2400" min="1" /></label>
+      <label>图片质量 / %<input id="exportImageQuality" type="number" value="92" min="50" max="100" step="1" /></label>
+      <div id="exportLineColors" hidden><label>背景颜色<input id="exportBackground" type="color" value="#ffffff" /></label><label>线颜色<input id="exportLineColor" type="color" value="#000000" /></label></div>
+      <div class="export-layer-heading"><h3>导出图层</h3><button id="exportSelectAll" type="button">全选</button><button id="exportSelectNone" type="button">清空</button></div>
+      <div id="exportLayers" class="export-layers"></div>
+      <p id="exportMapNote" class="export-note">保持画布长宽比，导出整个画布。显示级别控制地图外观，输出宽度控制图片精度。</p>
+      </div>
+      <div id="exportOsmFields" class="export-dialog-fields" hidden>
+        <label>左上角经度<input id="exportOsmWest" type="number" step="any" /></label>
+        <label>左上角纬度<input id="exportOsmNorth" type="number" step="any" /></label>
+        <label>右下角经度<input id="exportOsmEast" type="number" step="any" /></label>
+        <label>右下角纬度<input id="exportOsmSouth" type="number" step="any" /></label>
+      </div>
+      <p id="exportOsmNote" class="export-note" hidden>OSM 导出只写入 OSM 实体；对象样式、智能道路装配体、文字、底图和高程等 OFMP 私有数据不会保存，可能有信息损失。读入时的 oid 会尽量保留。</p>
+      <button id="confirmExport" class="primary">导出文件</button>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

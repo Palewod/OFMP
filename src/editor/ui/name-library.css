@@ -1,0 +1,106 @@
+.name-library-panel {
+  min-width: 0;
+}
+.name-library-panel .name-generator-options {
+  padding: 0 0 14px;
+  border-color: var(--ui-border, #40525d);
+}
+.name-library-panel .name-generator-options label {
+  color: var(--ui-muted, #b3c1c9);
+}
+.name-library-panel .name-generator-options select {
+  background: var(--ui-field, #202b32);
+  border-color: var(--ui-border, #40525d);
+  border-radius: 4px;
+  color: var(--ui-text, #e7eef1);
+}
+.library-add {
+  display: flex;
+  gap: 6px;
+  padding: 14px 0 5px;
+}
+.library-add input {
+  flex: 1;
+  min-width: 0;
+}
+.library-add button {
+  flex: none;
+}
+.name-library-panel .name-generator-results-head {
+  padding: 10px 0 6px;
+  color: var(--ui-text, #e7eef1);
+}
+.name-library-panel .name-generator-results-head button {
+  border-radius: 4px;
+  background: #293b46;
+  border-color: #526b78;
+  color: #d7e6ee;
+}
+.name-library-generated {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-height: 190px;
+  padding: 0;
+  gap: 5px;
+}
+.name-library-generated .name-generator-result {
+  border-radius: 4px;
+  background: #26353e;
+  color: #d7e6ee;
+  font-size: 12px;
+}
+.name-library-generated .name-generator-result:hover {
+  background: #3d5871;
+}
+.library-list-heading {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0 8px;
+  font-weight: 600;
+}
+.library-list-heading span,
+.library-note {
+  color: #9badb7;
+  font-size: 11px;
+}
+.library-list {
+  max-height: 230px;
+  overflow: auto;
+  border-top: 1px solid #41515c;
+}
+.library-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  border-bottom: 1px solid #35434c;
+}
+.library-row > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.library-row button {
+  border: 0;
+  background: transparent;
+  color: #a6bac5;
+  width: 28px;
+  padding: 2px;
+}
+.library-file-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 16px;
+}
+.library-file-actions > button {
+  flex: 1;
+  min-width: 0;
+}
+.name-library-empty {
+  margin: 8px 4px;
+  color: #aabfb5;
+  font-size: 11px;
+  line-height: 1.6;
+}

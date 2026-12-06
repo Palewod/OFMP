@@ -1,0 +1,21 @@
+{
+  "name": "ofmp-building-generater",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OSM-style building generation from compact real-world block templates",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "scripts": {
+    "generate:ofmp": "node ../../scripts/building/build/generate-ofmp.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
